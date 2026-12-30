@@ -1,281 +1,358 @@
+
 <!DOCTYPE html>
-<html lang="en" manifest="navigation.manifest">
+<html lang="en">
 <head>
-    <link rel="icon" type="image/png" href="pspulse.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PSPULSE // PS4 HOSTS</title>
-    <style>
-        * { -webkit-box-sizing: border-box; box-sizing: border-box; }
-        html { background: #151515; }
-        html, body { margin: 0; min-height: 100%; }
-        body {
-            background-color: #151515;
-            background-image: linear-gradient(rgba(162, 148, 255, .05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(162, 148, 255, .05) 1px, transparent 1px);
-            background-size: 36px 36px;
-            color: #f5f5f5;
-            font: 17px/1.4 Consolas, "Liberation Mono", monospace;
-        }
-        a { color: inherit; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DERBY | GAME CENTER</title>
 
-        .app {
-            display: -webkit-flex;
-            display: flex;
-            -webkit-flex-direction: column;
-            flex-direction: column;
-            margin: 0 auto;
-            max-width: 1220px;
-            min-height: 100vh;
-            padding: 14px 26px 12px;
-        }
+<style>
+:root {
+    --bg: #111111;
+    --surface: #1b1b1d;
+    --surface2: #252528;
+    --border: #39363f;
+    --accent: #a294ff;
+    --text: #ffffff;
+    --muted: #92909b;
+}
 
-        /* Top status bar */
-        .bar {
-            -webkit-align-items: center;
-            align-items: center;
-            border: 1px solid #454545;
-            display: -webkit-flex;
-            display: flex;
-            font-size: 14px;
-            -webkit-justify-content: space-between;
-            justify-content: space-between;
-            letter-spacing: .1em;
-            padding: 10px 16px;
-            text-transform: uppercase;
-        }
-        .bar b { color: #a294ff; font-weight: 400; }
-        .bar-ready { color: #828282; }
-        .bar-ready::before { color: #a294ff; content: "\25CF "; }
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
 
-        .layout {
-            display: -webkit-flex;
-            display: flex;
-            -webkit-flex: 1 0 auto;
-            flex: 1 0 auto;
-            -webkit-flex-direction: column;
-            flex-direction: column;
-            padding: 22px 0 0;
-        }
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
 
-        /* Header */
-        .kicker { color: #a294ff; font-size: 14px; letter-spacing: .14em; margin: 0 0 12px; }
-        h1 { font-size: 56px; font-size: clamp(38px, 5.4vw, 62px); font-weight: 400; letter-spacing: -.07em; line-height: 1; margin: 0; }
-        h1 em { color: #a294ff; font-style: normal; }
-        .sub { color: #b5b5b5; font-size: 18px; margin: 14px 0 0; max-width: 720px; }
-        .boot { color: #828282; font-size: 14px; list-style: none; margin: 14px 0 0; padding: 0; }
-        .boot li { margin: 3px 0; }
-        .boot b { color: #a294ff; font-weight: 400; }
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+}
 
-        /* Menu */
-        .menu { border: 1px solid #2e2e2e; margin-top: 22px; padding: 14px; }
-        .menu-top {
-            -webkit-align-items: baseline;
-            align-items: baseline;
-            border-bottom: 1px solid #2e2e2e;
-            display: -webkit-flex;
-            display: flex;
-            -webkit-justify-content: space-between;
-            justify-content: space-between;
-            margin-bottom: 11px;
-            padding: 0 4px 10px;
-        }
-        .menu-title { color: #f5f5f5; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; }
-        .menu-hint { color: #828282; font-size: 13px; }
-        .grid { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: -4px; }
+.main {
+    width: 100%;
+    max-width: 720px;
+    text-align: center;
+}
 
-        .row {
-            -webkit-align-items: center;
-            align-items: center;
-            background: #1c1c1c;
-            border: 1px solid #2e2e2e;
-            display: -webkit-flex;
-            display: flex;
-            margin: 4px;
-            min-height: 74px;
-            padding: 12px 14px;
-            text-decoration: none;
-            width: -webkit-calc(50% - 8px);
-            width: calc(50% - 8px);
-        }
-        .row:hover, .row:focus {
-            background: #242424;
-            border-color: #a294ff;
-            outline: 0;
-        }
-        .row:focus { -webkit-box-shadow: 0 0 0 2px #151515, 0 0 0 4px #a294ff; box-shadow: 0 0 0 2px #151515, 0 0 0 4px #a294ff; }
-        .num { color: #828282; font-size: 14px; min-width: 42px; }
-        .row:hover .num, .row:focus .num { color: #a294ff; }
-        .name { color: #f5f5f5; display: block; font-size: 20px; line-height: 1.2; }
-        .meta { color: #b5b5b5; display: block; font-size: 13px; margin-top: 4px; }
-        .go { color: #828282; font-size: 13px; margin-left: auto; opacity: 0; padding-left: 12px; white-space: nowrap; }
-        .row:hover .go, .row:focus .go { opacity: 1; color: #a294ff; }
+.topline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
 
-        /* NodePlay */
-        .nodeplay {
-            -webkit-align-items: center;
-            align-items: center;
-            background: #1c1c1c;
-            border: 1px solid #454545;
-            display: -webkit-flex;
-            display: flex;
-            -webkit-justify-content: space-between;
-            justify-content: space-between;
-            margin-top: 12px;
-            min-height: 68px;
-            padding: 10px 18px;
-            text-decoration: none;
-        }
-        .nodeplay:hover, .nodeplay:focus { background: #242424; border-color: #a294ff; outline: 0; }
-        .nodeplay:focus { -webkit-box-shadow: 0 0 0 2px #151515, 0 0 0 4px #a294ff; box-shadow: 0 0 0 2px #151515, 0 0 0 4px #a294ff; }
-        .np-label { color: #828282; display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
-        .np-name { color: #f5f5f5; display: block; font-size: 24px; margin-top: 2px; }
-        .np-name b { color: #a294ff; font-weight: 400; }
-        .np-open { color: #a294ff; font-size: 14px; }
+.dot {
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent);
+}
 
-        /* Footer */
-        .foot {
-            border-top: 1px solid #2e2e2e;
-            color: #828282;
-            font-size: 13px;
-            margin-top: 16px;
-            padding: 12px 4px 2px;
-            text-align: center;
-        }
-        .foot a { color: #b5b5b5; }
-        .foot a:hover, .foot a:focus { color: #a294ff; }
+.logo {
+    font-size: clamp(42px, 8vw, 72px);
+    font-weight: 1000;
+    letter-spacing: 9px;
+    line-height: 1;
+    color: white;
+    text-shadow: 0 0 20px #a294ff44;
+}
 
-        @media (max-width: 760px) {
-            body { font-size: 16px; }
-            .app { padding: 8px 10px; }
-            .bar { font-size: 12px; padding: 8px 12px; }
-            .layout { padding-top: 16px; }
-            h1 { font-size: 40px; }
-            .sub { font-size: 16px; }
-            .row { width: -webkit-calc(100% - 8px); width: calc(100% - 8px); }
-            .row { min-height: 64px; }
-            .menu-hint { display: none; }
-            .np-name { font-size: 20px; }
-        }
-    </style>
+.logo span {
+    color: var(--accent);
+}
+
+.subtitle {
+    margin-top: 13px;
+    font-size: 12px;
+    letter-spacing: 7px;
+    color: var(--muted);
+}
+
+.divider {
+    width: 90px;
+    height: 2px;
+    margin: 28px auto;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+}
+
+.dashboard {
+    background: linear-gradient(145deg, #202023, #171719);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px #00000066;
+}
+
+.section-title {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.firmware-box {
+    margin: 15px auto 28px;
+    padding: 15px;
+    width: 100%;
+    max-width: 300px;
+    background: #111113;
+    border: 1px solid #383442;
+    border-radius: 12px;
+}
+
+.firmware {
+    color: var(--accent);
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.firmware-caption {
+    margin-top: 6px;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+.launch-button {
+    width: 100%;
+    max-width: 390px;
+    min-height: 76px;
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    background: linear-gradient(110deg, #302a52, #211d37);
+    color: white;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    box-shadow: 0 0 25px #a294ff20;
+    cursor: pointer;
+}
+
+.launch-button:active {
+    background: #44396f;
+}
+
+.launch-button:focus {
+    outline: 3px solid white;
+    outline-offset: 5px;
+    box-shadow: 0 0 0 7px var(--accent), 0 0 30px #a294ff88;
+}
+
+.status {
+    margin-top: 20px;
+    min-height: 18px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.address {
+    margin-top: 25px;
+    color: #77747e;
+    font-size: 12px;
+    direction: rtl;
+    line-height: 1.8;
+}
+
+.footer {
+    margin-top: 15px;
+    color: #5e5b65;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+@media (max-height: 650px) {
+    body { padding: 10px; }
+    .topline { margin-bottom: 10px; }
+    .logo { font-size: 42px; }
+    .divider { margin: 16px auto; }
+    .dashboard { padding: 17px; }
+    .firmware-box { margin: 10px auto 16px; padding: 10px; }
+    .launch-button { min-height: 60px; }
+    .address { margin-top: 12px; }
+    .footer { margin-top: 8px; }
+}
+</style>
 </head>
+
 <body>
-    <div class="app">
-        <header class="bar">
-            <span><b>PSPULSE</b> // ps4 hosts</span>
-            <span class="bar-ready">ready</span>
-        </header>
 
-        <main class="layout">
-            <p class="kicker">$ ./launch --select-host</p>
-            <h1>Choose <em>firmware</em></h1>
-            <p class="sub">Pick the host matching the firmware installed on your PlayStation 4.</p>
-            <ul class="boot">
-                <li>[ <b>ok</b> ] 8 host routes detected</li>
-                <li id="navigation-cache-status">[ <b>...</b> ] checking offline menu cache</li>
-            </ul>
+<main class="main">
 
-            <section class="menu" aria-label="Firmware host menu">
-                <div class="menu-top">
-                    <span class="menu-title">Available routes</span>
-                    <span class="menu-hint">&uarr; &darr; move &nbsp; X select</span>
-                </div>
-                <nav class="grid">
-                    <a class="row" href="1400/index.html">
-                        <span class="num">01</span>
-                        <span><span class="name">FW 14.00–14.02</span><span class="meta">Afterglow GoldHEN // offline host</span></span>
-                        <span class="go">[ SELECT ]</span>
-                    </a>
-                    <a class="row" href="1352/index.html">
-                        <span class="num">02</span>
-                        <span><span class="name">FW 13.02–13.52</span><span class="meta">SlopKit GoldHEN // offline host</span></span>
-                        <span class="go">[ SELECT ]</span>
-                    </a>
-                    <a class="row" href="1300/index.html">
-                        <span class="num">03</span>
-                        <span><span class="name">FW 11.00–12.02 / 12.50–13.00</span><span class="meta">SlopKit WebKit // current build</span></span>
-                        <span class="go">[ SELECT ]</span>
-                    </a>
-                    <a class="row" href="css/version-selector.html">
-                        <span class="num">04</span>
-                        <span><span class="name">FW 6.00–11.02</span><span class="meta">CSSFontFace // GoldHEN host</span></span>
-                        <span class="go">[ SELECT ]</span>
-                    </a>
-                    <a class="row" href="900/version-selector.html">
-                        <span class="num">05</span>
-                        <span><span class="name">FW 9.00–9.60</span><span class="meta">PSFree / Lapse // GoldHEN host</span></span>
-                        <span class="go">[ SELECT ]</span>
-                    </a>
-                    <a class="row" href="700/version-selector.html">
-                        <span class="num">06</span>
-                        <span><span class="name">FW 7.00–8.52</span><span class="meta">PSFree / Lapse // GoldHEN host</span></span>
-                        <span class="go">[ SELECT ]</span>
-                    </a>
-                    <a class="row" href="672/index.html">
-                        <span class="num">07</span>
-                        <span><span class="name">FW 6.72</span><span class="meta">Dedicated host // utility payloads</span></span>
-                        <span class="go">[ SELECT ]</span>
-                    </a>
-                    <a class="row" href="505/index.html">
-                        <span class="num">08</span>
-                        <span><span class="name">FW 5.05</span><span class="meta">Dedicated host // utility payloads</span></span>
-                        <span class="go">[ SELECT ]</span>
-                    </a>
-                </nav>
-            </section>
-
-            <a class="nodeplay" href="https://nodeplay.net/" target="_blank" rel="noopener">
-                <span><span class="np-label">Premium game servers</span><span class="np-name">Node<b>Play</b></span></span>
-                <span class="np-open">OPEN &#8599;</span>
-            </a>
-
-            <footer class="foot">
-                Author: <a href="https://t.me/sudoBlackArch">BlackArch</a> // Telegram: <a href="https://t.me/PlayStation_Pulse">PlayStation Pulse</a>
-            </footer>
-        </main>
+    <div class="topline">
+        <span class="dot"></span>
+        DERBY SYSTEM ONLINE
     </div>
 
-    <script>
-        (function () {
-            // Do not intercept arrow keys: the PS4 browser moves its visible
-            // focus pointer natively (spatial navigation). This only places
-            // the initial focus so the cursor is visible right after load.
-            var first = document.querySelector('.row');
-            if (first) first.focus();
-        })();
-    </script>
+    <div class="logo">DER<span>BY</span></div>
+    <div class="subtitle">GAME CENTER</div>
 
-<!-- PSPulse support link: intentionally lightweight for the PS4 browser. -->
-<style id="pspulse-support-style">
-.pspulse-support{position:fixed;right:18px;bottom:18px;z-index:2147483647;display:block;padding:10px 15px;border:1px solid #9b87ff;border-radius:4px;background:#17151f;color:#b7a9ff!important;font:600 13px Arial,sans-serif;letter-spacing:.2px;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.32)}
-.pspulse-support:hover,.pspulse-support:focus{background:#9b87ff;color:#101014!important;outline:none}
-</style>
-<a class="pspulse-support" href="https://sudoblackarch.github.io/support/" aria-label="Support me">Support me!</a>
+    <div class="divider"></div>
 
-    <script>
-        (function () {
-            var label = document.getElementById('navigation-cache-status');
-            var cache = window.applicationCache;
-            function show(message) { label.textContent = message; }
-            if (!cache) { show('[ -- ] offline menu cache unavailable'); return; }
-            function ready() { show('[ ok ] menu cached; open a host online to cache its resources'); }
-            cache.addEventListener('checking', function () { show('[ ... ] checking offline menu cache'); }, false);
-            cache.addEventListener('downloading', function () { show('[ ... ] downloading offline menu cache'); }, false);
-            cache.addEventListener('cached', ready, false);
-            cache.addEventListener('noupdate', ready, false);
-            cache.addEventListener('updateready', function () {
-                try { cache.swapCache(); } catch (error) {}
-                show('[ ok ] menu cache updated; reopen this page to use it');
-            }, false);
-            cache.addEventListener('error', function () {
-                if (cache.status === cache.IDLE || cache.status === cache.UPDATEREADY) {
-                    show('[ ok ] saved menu available; update could not be checked');
-                } else { show('[ ! ] menu cache installation failed'); }
-            }, false);
-            cache.addEventListener('obsolete', function () { show('[ ! ] menu cache removed; reconnect to reinstall'); }, false);
-            if (cache.status === cache.IDLE) ready();
-            else if (cache.status === cache.UPDATEREADY) show('[ ok ] menu update available; reopen this page');
-        }());
-    </script>
+    <section class="dashboard">
+
+        <div class="section-title">CONSOLE FIRMWARE</div>
+
+        <div class="firmware-box">
+            <div class="firmware" id="firmware">DETECTING...</div>
+            <div class="firmware-caption">PLAYSTATION 4 SYSTEM</div>
+        </div>
+
+        <button class="launch-button" id="goldhenButton" type="button">
+            ▶ &nbsp; GOLDHEN
+        </button>
+
+        <div class="status" id="status">SYSTEM READY</div>
+
+    </section>
+
+    <div class="address">
+        تهران-باقرشهر-نبش خیابان شهید منصور  لطیفی-گیم نت دربی
+    </div>
+
+    <div class="footer">DERBY // POWERED BY GOLDHEN</div>
+
+</main>
+
+<script>
+(function () {
+    "use strict";
+
+    const HOST = "https://vicmc.github.io/DerbyGoldHen/";
+
+    const FALLBACK = "css/stable/index.html";
+
+    const firmwareElement =
+        document.getElementById("firmware");
+
+    const statusElement =
+        document.getElementById("status");
+
+    const button =
+        document.getElementById("goldhenButton");
+
+    // Detect PS4 firmware from browser user agent.
+    function detectFirmware() {
+        const ua = navigator.userAgent;
+
+        const patterns = [
+            /PlayStation 4\s+([0-9]+(?:\.[0-9]+)?)/i,
+            /PS4\s+([0-9]+(?:\.[0-9]+)?)/i,
+            /Firmware\/([0-9]+(?:\.[0-9]+)?)/i
+        ];
+
+        for (const pattern of patterns) {
+            const match = ua.match(pattern);
+
+            if (match) {
+                return match[1];
+            }
+        }
+
+        return null;
+    }
+
+    // Select the most specific firmware route first.
+    function selectHost(version) {
+        const v = Number(version);
+
+        if (!Number.isFinite(v)) return null;
+
+        // Dedicated hosts
+        if (v === 5.05)
+            return "505/index.html";
+
+        if (v === 6.72)
+            return "672/index.html";
+
+        // PSFree hosts
+        if (v >= 7.00 && v <= 8.52)
+            return "700/version-selector.html";
+
+        if (v >= 9.00 && v <= 9.60)
+            return "900/version-selector.html";
+
+        // SlopKit hosts
+        if (
+            (v >= 11.00 && v <= 12.02) ||
+            (v >= 12.50 && v <= 13.00)
+        ) {
+            return "1300/index.html";
+        }
+
+        if (v >= 13.02 && v <= 13.52)
+            return "1352/index.html";
+
+        if (v >= 14.00 && v <= 14.02)
+            return "1400/index.html";
+
+        // CSSFontFace host
+        if (v >= 6.00 && v <= 11.02)
+            return "css/latest/index.html";
+
+        // Unknown or unsupported firmware
+        return null;
+    }
+
+    const firmware = detectFirmware();
+
+    let selectedRoute = FALLBACK;
+    let fallbackUsed = true;
+
+    if (firmware !== null) {
+        firmwareElement.textContent = firmware;
+
+        const route = selectHost(firmware);
+
+        if (route !== null) {
+            selectedRoute = route;
+            fallbackUsed = false;
+        } else {
+            firmwareElement.textContent =
+                firmware + " / FALLBACK";
+        }
+    } else {
+        firmwareElement.textContent = "UNKNOWN";
+    }
+
+    // Launch the selected host.
+    function launchGoldHEN() {
+        button.disabled = true;
+
+        statusElement.textContent = fallbackUsed
+            ? "OPENING STABLE B18.10..."
+            : "OPENING MATCHING HOST...";
+
+        window.location.href = HOST + selectedRoute;
+    }
+
+    button.addEventListener("click", launchGoldHEN);
+
+    window.addEventListener("load", function () {
+        button.focus();
+    });
+
+})();
+</script>
+
 </body>
 </html>
