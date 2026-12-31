@@ -12,113 +12,146 @@
 }
 
 html, body {
-    margin: 0;
     width: 100%;
-    min-height: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
     background: #151515;
     color: #fff;
     font-family: Arial, sans-serif;
 }
 
 body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
     background-image:
-        linear-gradient(rgba(162,148,255,.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(162,148,255,.035) 1px, transparent 1px);
-    background-size: 36px 36px;
+        linear-gradient(rgba(162,148,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(162,148,255,.025) 1px, transparent 1px);
+    background-size: 34px 34px;
 }
 
-.container {
+.page {
     width: 100%;
-    max-width: 650px;
-    padding: 34px;
-    background: #1c1c1c;
-    border: 1px solid #393939;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 0 0 35px rgba(0,0,0,.4);
+    height: 100vh;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 30px 0;
+}
+
+/* TOP LEFT BRANDING */
+
+.header {
+    flex-shrink: 0;
+    text-align: left;
+    padding: 5px 8px 12px;
 }
 
 .logo {
     color: #fff;
-    font-size: 25px;
+    font-size: 21px;
     font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 32px;
+    letter-spacing: 2px;
 }
 
 .logo span {
     color: #a294ff;
 }
 
-h1 {
-    margin: 0;
-    font-size: 58px;
-    letter-spacing: 4px;
+.brand-title {
+    margin-top: 12px;
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 3px;
 }
 
 .gold {
     color: #ffd700;
     text-shadow:
         0 0 5px #ffd700,
-        0 0 15px rgba(255,215,0,.8),
-        0 0 30px rgba(255,180,0,.6);
+        0 0 12px rgba(255,215,0,.8),
+        0 0 25px rgba(255,180,0,.6);
 }
 
 .hen {
     color: #a294ff;
-    text-shadow: 0 0 15px rgba(162,148,255,.6);
+    text-shadow: 0 0 12px rgba(162,148,255,.55);
 }
 
-.subtitle {
-    margin: 12px 0 30px;
-    color: #999;
-    font-size: 15px;
-    letter-spacing: 4px;
+.tagline {
+    color: #858585;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 5px;
 }
 
-.panel {
-    padding: 19px;
-    margin-bottom: 14px;
-    background: #242424;
+/* CENTER DASHBOARD */
+
+.main {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.dashboard {
+    width: 100%;
+    max-width: 530px;
+    background: #1d1d1d;
     border: 1px solid #393939;
-    border-radius: 12px;
+    border-radius: 15px;
+    padding: 23px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0,0,0,.3);
+}
+
+.dashboard-title {
+    color: #a294ff;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.info {
+    background: #252525;
+    border: 1px solid #393939;
+    border-radius: 9px;
+    padding: 13px;
+    margin-bottom: 10px;
 }
 
 .label {
     color: #888;
-    font-size: 13px;
+    font-size: 11px;
     letter-spacing: 2px;
-    margin-bottom: 9px;
+    margin-bottom: 7px;
 }
 
 .value {
     color: #a294ff;
-    font-size: 19px;
+    font-size: 17px;
     font-weight: bold;
 }
 
 button {
     width: 100%;
-    height: 75px;
-    margin-top: 15px;
+    height: 65px;
+    margin-top: 12px;
     border: 2px solid #a294ff;
-    border-radius: 12px;
+    border-radius: 10px;
     background: #a294ff;
     color: #151515;
-    font-size: 23px;
+    font-size: 21px;
     font-weight: bold;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
     cursor: pointer;
 }
 
 button:focus {
-    outline: 4px solid white;
-    outline-offset: 5px;
+    outline: 4px solid #fff;
+    outline-offset: 4px;
 }
 
 button:active {
@@ -131,118 +164,239 @@ button:disabled {
 }
 
 .message {
-    min-height: 22px;
-    margin-top: 17px;
+    min-height: 18px;
+    margin-top: 12px;
     color: #a294ff;
-    font-size: 15px;
+    font-size: 12px;
 }
+
+/* BOTTOM CONTACT BAR */
 
 .footer {
+    flex-shrink: 0;
+    width: 100%;
+    text-align: center;
+    padding: 12px 8px 13px;
     border-top: 1px solid #393939;
-    margin-top: 30px;
-    padding-top: 18px;
-    color: #888;
-    font-size: 13px;
-    line-height: 1.9;
+    background: #191919;
 }
 
-.footer strong {
+.footer-title {
     color: #a294ff;
+    font-size: 12px;
+    font-weight: bold;
     letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.contact {
+    color: #ffd700;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.8;
+    text-shadow:
+        0 0 4px rgba(255,215,0,.9),
+        0 0 10px rgba(255,190,0,.55);
 }
 
 .address {
     direction: rtl;
-    color: #aaa;
 }
 
+.phone {
+    direction: ltr;
+    display: inline-block;
+    margin: 0 10px;
+    letter-spacing: 1px;
+}
+
+/* SMALL SCREEN ADJUSTMENTS */
+
 @media (max-height: 650px) {
-    body {
-        align-items: flex-start;
+    .page {
+        padding: 10px 20px 0;
     }
 
-    .container {
-        padding: 20px;
+    .header {
+        padding: 2px 5px 5px;
     }
 
     .logo {
-        margin-bottom: 15px;
+        font-size: 17px;
     }
 
-    h1 {
-        font-size: 45px;
+    .brand-title {
+        font-size: 24px;
+        margin-top: 5px;
     }
 
-    .subtitle {
-        margin: 8px 0 15px;
+    .tagline {
+        margin-top: 2px;
+        font-size: 9px;
     }
 
-    .panel {
-        padding: 12px;
-        margin-bottom: 8px;
+    .dashboard {
+        padding: 13px 18px;
+    }
+
+    .dashboard-title {
+        margin-bottom: 9px;
+    }
+
+    .info {
+        padding: 8px;
+        margin-bottom: 6px;
+    }
+
+    .label {
+        font-size: 10px;
+        margin-bottom: 4px;
+    }
+
+    .value {
+        font-size: 15px;
     }
 
     button {
-        height: 58px;
+        height: 49px;
+        margin-top: 7px;
+        font-size: 18px;
+    }
+
+    .message {
+        margin-top: 7px;
     }
 
     .footer {
-        margin-top: 15px;
-        padding-top: 10px;
+        padding: 7px 5px;
+    }
+
+    .footer-title {
+        margin-bottom: 3px;
+        font-size: 10px;
+    }
+
+    .contact {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .dashboard {
+        padding: 16px 12px;
+    }
+
+    .phone {
+        margin: 0 5px;
     }
 }
 </style>
 </head>
 
 <body>
-<div class="container">
 
-    <div class="logo">DERBY<span> GAME CENTER</span></div>
+<div class="page">
 
-    <h1>
-        <span class="gold">GOLD</span><span class="hen">HEN</span>
-    </h1>
+    <!-- TOP LEFT BRANDING -->
 
-    <div class="subtitle">PLAYSTATION 4 LOADER</div>
+    <header class="header">
+        <div class="logo">
+            DERBY<span> GAME CENTER</span>
+        </div>
 
-    <div class="panel">
-        <div class="label">FIRMWARE DETECTION</div>
-        <div class="value" id="firmware">CHECKING...</div>
-    </div>
+        <div class="brand-title">
+            <span class="gold">GOLD</span><span class="hen">HEN</span>
+        </div>
 
-    <div class="panel">
-        <div class="label">SELECTED GOLDHEN BUILD</div>
-        <div class="value" id="build">CHECKING...</div>
-    </div>
+        <div class="tagline">
+            PLAYSTATION 4 LOADER
+        </div>
+    </header>
 
-    <div class="panel">
-        <div class="label">LOADER STATUS</div>
-        <div class="value" id="status">PREPARING</div>
-    </div>
 
-    <button id="launch" onclick="launchGoldHEN()" disabled>
-        GOLDHEN
-    </button>
+    <!-- CENTER CONSOLE INFORMATION -->
 
-    <div class="message" id="message">
-        Preparing loader...
-    </div>
+    <main class="main">
+
+        <section class="dashboard">
+
+            <div class="dashboard-title">
+                CONSOLE INFORMATION
+            </div>
+
+            <div class="info">
+                <div class="label">
+                    FIRMWARE VERSION
+                </div>
+                <div class="value" id="firmware">
+                    CHECKING...
+                </div>
+            </div>
+
+            <div class="info">
+                <div class="label">
+                    GOLDHEN VERSION
+                </div>
+                <div class="value" id="build">
+                    CHECKING...
+                </div>
+            </div>
+
+            <div class="info">
+                <div class="label">
+                    LOADER STATUS
+                </div>
+                <div class="value" id="status">
+                    PREPARING
+                </div>
+            </div>
+
+            <button id="launch" onclick="launchGoldHEN()" disabled>
+                GOLDHEN
+            </button>
+
+            <div class="message" id="message">
+                Preparing loader...
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ALWAYS VISIBLE CONTACT INFORMATION -->
 
     <footer class="footer">
-        <strong>DERBY GAME CENTER</strong>
-        <br>
-        <div class="address">
+
+        <div class="footer-title">
+            DERBY GAME CENTER
+        </div>
+
+        <div class="contact address">
             تهران-باقرشهر-نبش خیابان شهید منصور  لطیفی-گیم نت دربی
         </div>
+
+        <div class="contact">
+            <span class="phone">09123990951</span>
+            <span class="phone">09198203742</span>
+        </div>
+
     </footer>
 
 </div>
+
 
 <script>
 var selectedHost = null;
 var cacheReady = false;
 
-/* IMPROVED FIRMWARE DETECTION */
+/* FIRMWARE DETECTION */
 
 function detectFirmware() {
     var sources = [
@@ -274,7 +428,7 @@ function detectFirmware() {
     return null;
 }
 
-/* FIRMWARE ROUTING */
+/* HOST SELECTION */
 
 function selectHost(v) {
 
@@ -319,9 +473,6 @@ function prepareLoader() {
     } else {
         document.getElementById("firmware").textContent =
             "DETECTION FAILED";
-
-        document.getElementById("message").textContent =
-            "Using fallback build";
     }
 
     if (!selectedHost) {
