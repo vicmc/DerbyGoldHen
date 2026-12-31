@@ -1,18 +1,18 @@
-
 CACHE MANIFEST
 # DERBY GAME CENTER
-# gold-launcher-v15-20261231
+# gold-launcher-v16-20261231
 
 CACHE:
 ./
 index.html
 pspulse.png
 
-# Firmware host entry pages
 505/index.html
-672/index.html
+505/cache.manifest
 
-# Firmware selectors and host pages
+672/index.html
+672/cache.manifest
+
 700/version-selector.html
 700/cache.html
 700/cache5.html
@@ -29,7 +29,6 @@ pspulse.png
 900/PSPulse.manifest
 900/PSPulse5.manifest
 
-# Modern firmware hosts
 1300/index.html
 1300/run_lapse.html
 1300/run_poops.html
@@ -45,16 +44,11 @@ pspulse.png
 1400/jb.html
 1400/cache.manifest
 
-# CSSFontFace selectors and fallback
 css/version-selector.html
 css/latest/index.html
 css/latest/cache.manifest
 css/stable/index.html
 css/stable/cache.manifest
-
-# Legacy host cache manifests
-505/cache.manifest
-672/cache.manifest
 
 NETWORK:
 *
