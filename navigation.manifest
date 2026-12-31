@@ -1,0 +1,17 @@
+
+CACHE MANIFEST
+# version-label-audit-20261021-v3
+# navigation-v2-20261126: 1400 route, goldhen b18.14
+# navigation-v3-20261127: legacy CSS fallback
+# derby-offline-menu-v9-20261231
+
+CACHE:
+./
+index.html
+pspulse.png
+700/version-selector.html
+900/version-selector.html
+css/version-selector.html
+
+NETWORK:
+*
