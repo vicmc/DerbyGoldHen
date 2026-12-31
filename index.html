@@ -4,296 +4,350 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DERBY GAME CENTER | GOLDHEN</title>
+<title>DERBY GAME CENTER | GoldHEN</title>
 
 <style>
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 html, body {
     width: 100%;
     height: 100%;
-    margin: 0;
     overflow: hidden;
     background: #151515;
-    color: #fff;
-    font-family: Arial, sans-serif;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 body {
-    background-image:
-        linear-gradient(rgba(162,148,255,.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(162,148,255,.025) 1px, transparent 1px);
-    background-size: 34px 34px;
+    position: relative;
 }
 
-.page {
-    width: 100%;
-    height: 100vh;
-    height: 100%;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    padding: 22px 30px 0;
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 1;
 }
 
-/* TOP LEFT BRANDING */
-
-.header {
-    flex-shrink: 0;
-    text-align: left;
-    padding: 5px 8px 12px;
-}
-
-.logo {
-    color: #fff;
-    font-size: 21px;
+.float-line {
+    position: absolute;
+    white-space: nowrap;
+    width: max-content;
+    color: rgba(255, 215, 0, 0.105);
+    font-size: clamp(17px, 2.4vw, 27px);
     font-weight: bold;
     letter-spacing: 2px;
+    text-shadow: 0 0 12px rgba(255, 215, 0, 0.10);
 }
 
-.logo span {
-    color: #a294ff;
+.float-line span {
+    padding-right: 65px;
 }
 
-.brand-title {
-    margin-top: 12px;
-    font-size: 30px;
-    font-weight: bold;
+.line-one {
+    top: 14%;
+    animation: drift-left 34s linear infinite;
+}
+
+.line-two {
+    top: 35%;
+    animation: drift-right 42s linear infinite;
+    color: rgba(255, 215, 0, 0.075);
+}
+
+.line-three {
+    top: 57%;
+    animation: drift-left 38s linear infinite;
+}
+
+.line-four {
+    top: 76%;
+    animation: drift-right 45s linear infinite;
+    color: rgba(255, 215, 0, 0.08);
+}
+
+@keyframes drift-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@keyframes drift-right {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+}
+
+/* MAIN PAGE */
+
+.page {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 28px 145px;
+}
+
+/* BRANDING */
+
+.header {
+    position: absolute;
+    top: 22px;
+    left: 28px;
+    z-index: 3;
+    line-height: 1;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 900;
     letter-spacing: 3px;
 }
 
-.gold {
+.brand .derby {
+    color: #fff;
+}
+
+.brand .game {
+    color: #a294ff;
+}
+
+.goldhen {
+    margin-top: 9px;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+
+.goldhen .gold {
     color: #ffd700;
     text-shadow:
         0 0 5px #ffd700,
-        0 0 12px rgba(255,215,0,.8),
-        0 0 25px rgba(255,180,0,.6);
+        0 0 12px rgba(255, 215, 0, .7);
 }
 
-.hen {
+.goldhen .hen {
     color: #a294ff;
-    text-shadow: 0 0 12px rgba(162,148,255,.55);
 }
 
-.tagline {
-    color: #858585;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-top: 5px;
-}
-
-/* CENTER DASHBOARD */
+/* CENTER PANEL */
 
 .main {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 8px 0;
-}
-
-.dashboard {
     width: 100%;
-    max-width: 530px;
-    background: #1d1d1d;
-    border: 1px solid #393939;
-    border-radius: 15px;
-    padding: 23px;
+    max-width: 650px;
+    margin: auto;
     text-align: center;
-    box-shadow: 0 0 30px rgba(0,0,0,.3);
 }
 
-.dashboard-title {
+.panel {
+    background: rgba(29, 29, 29, .94);
+    border: 1px solid rgba(162, 148, 255, .22);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 0 35px rgba(0, 0, 0, .45);
+}
+
+.panel-title {
     color: #a294ff;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 18px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
 }
 
-.info {
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.info-box {
     background: #252525;
-    border: 1px solid #393939;
-    border-radius: 9px;
-    padding: 13px;
-    margin-bottom: 10px;
+    border: 1px solid #373737;
+    border-radius: 10px;
+    padding: 14px 8px;
+    min-width: 0;
 }
 
-.label {
-    color: #888;
+.info-label {
+    color: #999;
     font-size: 11px;
     letter-spacing: 2px;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
 }
 
-.value {
-    color: #a294ff;
-    font-size: 17px;
+.info-value {
+    color: white;
+    font-size: 19px;
     font-weight: bold;
+    overflow-wrap: anywhere;
 }
 
-button {
-    width: 100%;
-    height: 65px;
-    margin-top: 12px;
-    border: 2px solid #a294ff;
-    border-radius: 10px;
-    background: #a294ff;
-    color: #151515;
-    font-size: 21px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    cursor: pointer;
-}
-
-button:focus {
-    outline: 4px solid #fff;
-    outline-offset: 4px;
-}
-
-button:active {
-    background: #8272e8;
-}
-
-button:disabled {
-    opacity: .4;
-    cursor: default;
-}
-
-.message {
-    min-height: 18px;
-    margin-top: 12px;
-    color: #a294ff;
-    font-size: 12px;
-}
-
-/* BOTTOM CONTACT BAR */
-
-.footer {
-    flex-shrink: 0;
-    width: 100%;
-    text-align: center;
-    padding: 12px 8px 13px;
-    border-top: 1px solid #393939;
-    background: #191919;
-}
-
-.footer-title {
-    color: #a294ff;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 7px;
-}
-
-.contact {
-    color: #ffd700;
+.status {
+    margin: 18px 0;
+    color: #b9b9b9;
     font-size: 13px;
-    font-weight: bold;
-    line-height: 1.8;
-    text-shadow:
-        0 0 4px rgba(255,215,0,.9),
-        0 0 10px rgba(255,190,0,.55);
+    min-height: 18px;
 }
 
-.address {
-    direction: rtl;
+.goldhen-button {
+    width: 100%;
+    max-width: 360px;
+    min-height: 66px;
+    border: 2px solid #ffd700;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #302800, #171717);
+    color: #ffd700;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-shadow: 0 0 12px rgba(255, 215, 0, .65);
+    box-shadow: 0 0 20px rgba(255, 215, 0, .13);
+    outline: none;
 }
 
-.phone {
-    direction: ltr;
-    display: inline-block;
-    margin: 0 10px;
+.goldhen-button:disabled {
+    opacity: .45;
+}
+
+.goldhen-button:focus {
+    border-color: white;
+    box-shadow: 0 0 22px rgba(255, 215, 0, .65);
+    transform: scale(1.025);
+}
+
+.hint {
+    color: #777;
+    font-size: 11px;
+    margin-top: 14px;
     letter-spacing: 1px;
 }
 
-/* SMALL SCREEN ADJUSTMENTS */
+/* FIXED FOOTER */
+
+.footer {
+    position: fixed;
+    z-index: 5;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 124px;
+    padding: 13px 15px 12px;
+    text-align: center;
+    background:
+        linear-gradient(
+            110deg,
+            #171300,
+            #302600,
+            #171300,
+            #282000
+        );
+    background-size: 300% 100%;
+    animation: goldFlow 15s ease-in-out infinite;
+    border-top: 1px solid rgba(255, 215, 0, .65);
+    box-shadow: 0 -5px 25px rgba(255, 215, 0, .12);
+}
+
+.footer-title {
+    color: #ffe780;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 7px;
+    text-shadow: 0 0 9px rgba(255, 215, 0, .5);
+}
+
+.address,
+.phone-row,
+.services {
+    color: #ffd700;
+    opacity: 1;
+    font-weight: bold;
+    text-shadow: 0 0 7px rgba(255, 215, 0, .55);
+}
+
+.address {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.phone-row {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.services {
+    color: #ffe69a;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+@keyframes goldFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* SMALL SCREENS */
 
 @media (max-height: 650px) {
     .page {
-        padding: 10px 20px 0;
+        padding-top: 12px;
+        padding-bottom: 130px;
     }
 
     .header {
-        padding: 2px 5px 5px;
+        top: 12px;
+        left: 15px;
     }
 
-    .logo {
-        font-size: 17px;
+    .brand {
+        font-size: 19px;
     }
 
-    .brand-title {
-        font-size: 24px;
+    .goldhen {
+        font-size: 16px;
         margin-top: 5px;
     }
 
-    .tagline {
-        margin-top: 2px;
-        font-size: 9px;
+    .panel {
+        padding: 15px;
     }
 
-    .dashboard {
-        padding: 13px 18px;
+    .panel-title {
+        margin-bottom: 12px;
     }
 
-    .dashboard-title {
-        margin-bottom: 9px;
+    .info-box {
+        padding: 9px 6px;
     }
 
-    .info {
-        padding: 8px;
-        margin-bottom: 6px;
-    }
-
-    .label {
-        font-size: 10px;
-        margin-bottom: 4px;
-    }
-
-    .value {
-        font-size: 15px;
-    }
-
-    button {
-        height: 49px;
-        margin-top: 7px;
-        font-size: 18px;
-    }
-
-    .message {
-        margin-top: 7px;
+    .status {
+        margin: 10px 0;
     }
 
     .footer {
-        padding: 7px 5px;
+        min-height: 112px;
+        padding: 9px 10px;
     }
 
-    .footer-title {
-        margin-bottom: 3px;
-        font-size: 10px;
-    }
-
-    .contact {
+    .address {
         font-size: 11px;
-        line-height: 1.5;
-    }
-}
-
-@media (max-width: 600px) {
-    .page {
-        padding-left: 12px;
-        padding-right: 12px;
     }
 
-    .dashboard {
-        padding: 16px 12px;
-    }
-
-    .phone {
-        margin: 0 5px;
+    .services {
+        font-size: 10px;
     }
 }
 </style>
@@ -301,102 +355,110 @@ button:disabled {
 
 <body>
 
+<!-- TRANSPARENT MOVING BACKGROUND TEXT -->
+<div class="background">
+    <div class="float-line line-one">
+        <span>DERBY GAME CENTER • تهران-باقرشهر-نبش خیابان شهید منصور لطیفی-گیم نت دربی • 09123990951 • 09198203742 • تعمیرات کنسول و دسته • نصب بازی و کپی خور PS5 و PS4 •</span>
+        <span>DERBY GAME CENTER • تهران-باقرشهر-نبش خیابان شهید منصور لطیفی-گیم نت دربی • 09123990951 • 09198203742 • تعمیرات کنسول و دسته • نصب بازی و کپی خور PS5 و PS4 •</span>
+    </div>
+
+    <div class="float-line line-two">
+        <span>09123990951 • 09198203742 • تعمیرات کنسول، دسته • نصب بازی و کپی خور PS5 و PS4 • گیم نت دربی •</span>
+        <span>09123990951 • 09198203742 • تعمیرات کنسول، دسته • نصب بازی و کپی خور PS5 و PS4 • گیم نت دربی •</span>
+    </div>
+
+    <div class="float-line line-three">
+        <span>تهران-باقرشهر-نبش خیابان شهید منصور لطیفی-گیم نت دربی • DERBY GAME CENTER •</span>
+        <span>تهران-باقرشهر-نبش خیابان شهید منصور لطیفی-گیم نت دربی • DERBY GAME CENTER •</span>
+    </div>
+
+    <div class="float-line line-four">
+        <span>تعمیرات کنسول،دسته • نصب بازی و کپی خور PS5 و PS4 • 09123990951 • 09198203742 •</span>
+        <span>تعمیرات کنسول،دسته • نصب بازی و کپی خور PS5 و PS4 • 09123990951 • 09198203742 •</span>
+    </div>
+</div>
+
 <div class="page">
 
-    <!-- TOP LEFT BRANDING -->
-
     <header class="header">
-        <div class="logo">
-            DERBY<span> GAME CENTER</span>
+        <div class="brand">
+            <span class="derby">DERBY</span>
+            <span class="game">GAME CENTER</span>
         </div>
-
-        <div class="brand-title">
+        <div class="goldhen">
             <span class="gold">GOLD</span><span class="hen">HEN</span>
-        </div>
-
-        <div class="tagline">
-            PLAYSTATION 4 LOADER
         </div>
     </header>
 
-
-    <!-- CENTER CONSOLE INFORMATION -->
-
     <main class="main">
+        <section class="panel">
+            <div class="panel-title">PLAYSTATION 4 SYSTEM</div>
 
-        <section class="dashboard">
+            <div class="info-grid">
+                <div class="info-box">
+                    <div class="info-label">CONSOLE</div>
+                    <div class="info-value">PS4</div>
+                </div>
 
-            <div class="dashboard-title">
-                CONSOLE INFORMATION
-            </div>
+                <div class="info-box">
+                    <div class="info-label">FIRMWARE</div>
+                    <div class="info-value" id="firmware">DETECTING...</div>
+                </div>
 
-            <div class="info">
-                <div class="label">
-                    FIRMWARE VERSION
+                <div class="info-box">
+                    <div class="info-label">GOLDHEN BUILD</div>
+                    <div class="info-value" id="build">AUTO</div>
                 </div>
-                <div class="value" id="firmware">
-                    CHECKING...
-                </div>
-            </div>
 
-            <div class="info">
-                <div class="label">
-                    GOLDHEN VERSION
-                </div>
-                <div class="value" id="build">
-                    CHECKING...
-                </div>
-            </div>
-
-            <div class="info">
-                <div class="label">
-                    LOADER STATUS
-                </div>
-                <div class="value" id="status">
-                    PREPARING
+                <div class="info-box">
+                    <div class="info-label">LOADER STATUS</div>
+                    <div class="info-value" id="loaderStatus">READY</div>
                 </div>
             </div>
 
-            <button id="launch" onclick="launchGoldHEN()" disabled>
+            <div class="status" id="status">
+                Preparing GoldHEN loader...
+            </div>
+
+            <button
+                class="goldhen-button"
+                id="launchButton"
+                onclick="launchGoldHEN()"
+                disabled>
                 GOLDHEN
             </button>
 
-            <div class="message" id="message">
-                Preparing loader...
+            <div class="hint">
+                PRESS X TO START
             </div>
-
         </section>
-
     </main>
-
-
-    <!-- ALWAYS VISIBLE CONTACT INFORMATION -->
-
-    <footer class="footer">
-
-        <div class="footer-title">
-            DERBY GAME CENTER
-        </div>
-
-        <div class="contact address">
-            تهران-باقرشهر-نبش خیابان شهید منصور  لطیفی-گیم نت دربی
-        </div>
-
-        <div class="contact">
-            <span class="phone">09123990951</span>
-            <span class="phone">09198203742</span>
-        </div>
-
-    </footer>
 
 </div>
 
+<!-- STATIC, FULLY VISIBLE FOOTER -->
+<footer class="footer">
+    <div class="footer-title">DERBY GAME CENTER</div>
+
+    <div class="address">
+        تهران-باقرشهر-نبش خیابان شهید منصور لطیفی-گیم نت دربی
+    </div>
+
+    <div class="phone-row">
+        <span>09123990951</span>
+        <span>09198203742</span>
+    </div>
+
+    <div class="services">
+        تعمیرات کنسول،دسته
+        <br>
+        نصب بازی و کپی خور PS5 و PS4
+    </div>
+</footer>
 
 <script>
 var selectedHost = null;
 var cacheReady = false;
-
-/* FIRMWARE DETECTION */
 
 function detectFirmware() {
     var sources = [
@@ -428,166 +490,172 @@ function detectFirmware() {
     return null;
 }
 
-/* HOST SELECTION */
-
 function selectHost(v) {
-
     if (v === 5.05)
-        return {path:"505/index.html",build:"Host bundled build"};
+        return {
+            path: "505/index.html",
+            build: "Host bundled build"
+        };
 
     if (v === 6.72)
-        return {path:"672/index.html",build:"Host bundled build"};
+        return {
+            path: "672/index.html",
+            build: "Host bundled build"
+        };
 
     if (v >= 7.00 && v <= 8.52)
-        return {path:"700/version-selector.html",build:"Version selector"};
+        return {
+            path: "700/version-selector.html",
+            build: "Version selector"
+        };
 
     if (v >= 9.00 && v <= 9.60)
-        return {path:"900/version-selector.html",build:"Version selector"};
+        return {
+            path: "900/version-selector.html",
+            build: "Version selector"
+        };
 
     if ((v >= 11.00 && v <= 12.02) ||
         (v >= 12.50 && v <= 13.00))
-        return {path:"1300/index.html",build:"v2.4b18.14"};
+        return {
+            path: "1300/index.html",
+            build: "v2.4b18.14"
+        };
 
     if (v >= 13.02 && v <= 13.52)
-        return {path:"1352/index.html",build:"v2.4b18.14"};
+        return {
+            path: "1352/index.html",
+            build: "v2.4b18.14"
+        };
 
     if (v >= 14.00 && v <= 14.02)
-        return {path:"1400/index.html",build:"v2.4b18.14"};
+        return {
+            path: "1400/index.html",
+            build: "v2.4b18.14"
+        };
 
     if (v >= 6.00 && v <= 11.02)
-        return {path:"css/version-selector.html",build:"Version selector"};
+        return {
+            path: "css/version-selector.html",
+            build: "Version selector"
+        };
 
     return null;
 }
 
-/* PREPARE LOADER */
+function enableLaunch() {
+    cacheReady = true;
+
+    document.getElementById("launchButton").disabled = false;
+    document.getElementById("loaderStatus").innerHTML = "READY";
+    document.getElementById("status").innerHTML =
+        "GoldHEN loader is ready.";
+}
 
 function prepareLoader() {
-    var version = detectFirmware();
+    var firmware = detectFirmware();
 
-    if (version !== null) {
-        document.getElementById("firmware").textContent =
-            version.toFixed(2);
-
-        selectedHost = selectHost(version);
+    if (firmware !== null) {
+        document.getElementById("firmware").innerHTML = firmware.toFixed(2);
+        selectedHost = selectHost(firmware);
     } else {
-        document.getElementById("firmware").textContent =
+        document.getElementById("firmware").innerHTML =
             "DETECTION FAILED";
     }
 
     if (!selectedHost) {
         selectedHost = {
-            path:"1300/index.html",
-            build:"v2.4b18.14 (FALLBACK)"
+            path: "1300/index.html",
+            build: "v2.4b18.14 (FALLBACK)"
         };
     }
 
-    document.getElementById("build").textContent =
+    document.getElementById("build").innerHTML =
         selectedHost.build;
 
-    document.getElementById("status").textContent =
-        "READY";
-}
-
-/* ORIGINAL OFFLINE CACHE HANDLING */
-
-function enableLaunch(text) {
-    cacheReady = true;
-
-    document.getElementById("status").textContent =
-        text;
-
-    document.getElementById("launch").disabled = false;
-
-    document.getElementById("message").textContent =
-        "Loader ready";
+    setupCache();
 }
 
 function setupCache() {
-    var appCache = window.applicationCache;
+    document.getElementById("loaderStatus").innerHTML =
+        "CHECKING CACHE";
 
-    if (!appCache) {
-        document.getElementById("status").textContent =
-            "CACHE UNAVAILABLE";
+    document.getElementById("status").innerHTML =
+        "Checking offline cache...";
 
-        document.getElementById("message").textContent =
-            "Offline cache unsupported";
-
+    if (!window.applicationCache) {
+        enableLaunch();
         return;
     }
 
+    var appCache = window.applicationCache;
+
     appCache.addEventListener("checking", function() {
-        document.getElementById("status").textContent =
-            "CHECKING CACHE";
+        document.getElementById("status").innerHTML =
+            "Checking cache...";
     }, false);
 
     appCache.addEventListener("downloading", function() {
-        document.getElementById("status").textContent =
+        cacheReady = false;
+        document.getElementById("launchButton").disabled = true;
+
+        document.getElementById("loaderStatus").innerHTML =
             "DOWNLOADING";
+
+        document.getElementById("status").innerHTML =
+            "Preparing offline files...";
     }, false);
 
     appCache.addEventListener("progress", function() {
-        document.getElementById("message").textContent =
-            "Saving offline menu...";
+        document.getElementById("status").innerHTML =
+            "Downloading offline files...";
     }, false);
 
     appCache.addEventListener("cached", function() {
-        enableLaunch("CACHE READY");
+        enableLaunch();
     }, false);
 
     appCache.addEventListener("noupdate", function() {
-        enableLaunch("CACHE READY");
+        enableLaunch();
     }, false);
 
     appCache.addEventListener("updateready", function() {
-        try {
-            appCache.swapCache();
-        } catch(e) {}
-
-        enableLaunch("CACHE UPDATED");
+        enableLaunch();
     }, false);
 
     appCache.addEventListener("error", function() {
-        if (appCache.status === appCache.IDLE) {
-            enableLaunch("CACHE READY");
-        } else {
-            document.getElementById("status").textContent =
-                "CACHE ERROR";
+        document.getElementById("status").innerHTML =
+            "Cache check finished. Loader available.";
 
-            document.getElementById("message").textContent =
-                "Reconnect to update offline menu";
+        if (appCache.status === appCache.IDLE ||
+            appCache.status === appCache.UPDATEREADY) {
+            enableLaunch();
         }
     }, false);
 
-    if (appCache.status === appCache.IDLE) {
-        enableLaunch("CACHE READY");
-    } else if (appCache.status === appCache.UPDATEREADY) {
-        try {
-            appCache.swapCache();
-        } catch(e) {}
-
-        enableLaunch("CACHE UPDATED");
+    if (appCache.status === appCache.IDLE ||
+        appCache.status === appCache.UPDATEREADY) {
+        enableLaunch();
     }
 }
 
-/* LAUNCH */
-
 function launchGoldHEN() {
-    if (!cacheReady || !selectedHost) return;
+    if (!cacheReady || !selectedHost) {
+        document.getElementById("status").innerHTML =
+            "Loader is not ready.";
+        return;
+    }
 
-    document.getElementById("launch").disabled = true;
+    document.getElementById("loaderStatus").innerHTML =
+        "STARTING";
 
-    document.getElementById("status").textContent =
-        "OPENING HOST";
-
-    document.getElementById("message").textContent =
-        "Please wait...";
+    document.getElementById("status").innerHTML =
+        "Launching GoldHEN...";
 
     window.location.href = selectedHost.path;
 }
 
-prepareLoader();
-setupCache();
+window.addEventListener("load", prepareLoader, false);
 </script>
 
 </body>
