@@ -1,17 +1,60 @@
 
 CACHE MANIFEST
-# version-label-audit-20261021-v3
-# navigation-v2-20261126: 1400 route, goldhen b18.14
-# navigation-v3-20261127: legacy CSS fallback
-# derby-offline-menu-v9-20261231
+# DERBY GAME CENTER
+# gold-launcher-v14-20261231
 
 CACHE:
 ./
 index.html
 pspulse.png
+
+# Firmware host entry pages
+505/index.html
+672/index.html
+
+# Firmware selectors and host pages
 700/version-selector.html
+700/cache.html
+700/cache5.html
+700/index.html
+700/index5.html
+700/PSPulse.cache
+700/PSPulse5.cache
+
 900/version-selector.html
+900/cache.html
+900/cache5.html
+900/index.html
+900/index5.html
+900/PSPulse.manifest
+900/PSPulse5.manifest
+
+# Modern firmware hosts
+1300/index.html
+1300/run_lapse.html
+1300/run_poops.html
+1300/cache.manifest
+
+1352/index.html
+1352/cache.html
+1352/jb.html
+1352/cache.manifest
+
+1400/index.html
+1400/cache.html
+1400/jb.html
+1400/cache.manifest
+
+# CSSFontFace selectors and fallback
 css/version-selector.html
+css/latest/index.html
+css/latest/cache.manifest
+css/stable/index.html
+css/stable/cache.manifest
+
+# Legacy host cache manifests
+505/cache.manifest
+672/cache.manifest
 
 NETWORK:
 *
