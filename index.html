@@ -2,7 +2,7 @@
 <html lang="en" manifest="navigation.manifest">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DERBY GAME CENTER</title>
 
 <style>
@@ -15,233 +15,516 @@ html, body {
     width: 100%;
     height: 100%;
     margin: 0;
-    padding: 0;
     overflow: hidden;
-    background: #080710;
-    color: #fff;
+    background: #05040b;
+    color: white;
     font-family: Arial, Helvetica, sans-serif;
 }
 
 body {
     height: 100vh;
-    height: 100%;
+}
+
+:root {
+    --violet: #a855f7;
+    --purple: #7925db;
+    --gold: #ffd45e;
+    --gold2: #ffae22;
+    --muted: #a99bbd;
 }
 
 .screen {
+    position: relative;
+    isolation: isolate;
     width: 100%;
     height: 100vh;
-    height: 100%;
     padding: 2vh 3vw;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
     background:
-        radial-gradient(ellipse at 50% 35%, rgba(111, 55, 190, .18), transparent 55%),
-        radial-gradient(ellipse at 50% 100%, rgba(190, 140, 20, .10), transparent 45%),
-        #080710;
+        radial-gradient(ellipse at 50% 48%, rgba(116,34,190,.20), transparent 48%),
+        radial-gradient(ellipse at 50% 100%, rgba(255,175,35,.09), transparent 45%),
+        linear-gradient(135deg, #080611, #0c0716 50%, #05040b);
 }
 
+/* Background grid */
+
+.screen:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(155,90,255,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(155,90,255,.055) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, transparent, black 20%, black 85%, transparent);
+}
+
+.screen:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: .15;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(255,255,255,.035) 4px
+    );
+}
+
+/* Neon background ornaments */
+
+.orb {
+    position: absolute;
+    z-index: -1;
+    width: 34vw;
+    height: 34vw;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .12;
+    pointer-events: none;
+}
+
+.orb.one {
+    background: #a020ff;
+    left: -15vw;
+    top: 15vh;
+}
+
+.orb.two {
+    background: #ffb52e;
+    right: -15vw;
+    bottom: 5vh;
+}
+
+.corner {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    border-color: rgba(177,103,255,.6);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.corner.tl {
+    top: 12px;
+    left: 12px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+}
+
+.corner.tr {
+    top: 12px;
+    right: 12px;
+    border-top: 2px solid;
+    border-right: 2px solid;
+}
+
+.corner.bl {
+    bottom: 12px;
+    left: 12px;
+    border-bottom: 2px solid;
+    border-left: 2px solid;
+}
+
+.corner.br {
+    bottom: 12px;
+    right: 12px;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+}
+
+/* Header */
+
 .header {
-    flex: 0 0 auto;
+    position: relative;
+    flex: 0 0 15%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    padding-top: 1vh;
 }
 
 .brand {
-    font-size: 4.2vh;
+    font-size: 5.2vh;
     font-weight: 900;
-    letter-spacing: .16em;
-    line-height: 1.1;
+    letter-spacing: .18em;
+    line-height: 1.15;
     color: #fff;
-    text-shadow: 0 0 12px rgba(255,255,255,.22);
+    text-shadow: 0 0 16px rgba(255,255,255,.2);
 }
 
 .brand span {
-    color: #a66bff;
-    text-shadow: 0 0 12px rgba(166,107,255,.7);
+    color: #bd83ff;
+    text-shadow:
+        0 0 8px #9b4dff,
+        0 0 22px rgba(160,70,255,.8);
 }
 
 .subtitle {
-    margin-top: .8vh;
-    color: #a9a1b8;
+    margin-top: 1vh;
     font-size: 1.8vh;
-    letter-spacing: .28em;
+    font-weight: bold;
+    letter-spacing: .38em;
+    color: #b9a6d1;
 }
 
+.header-line {
+    width: 36%;
+    height: 2px;
+    margin-top: 1.5vh;
+    background: linear-gradient(90deg, transparent, #8b42e8, #ffd45e, #8b42e8, transparent);
+    box-shadow: 0 0 12px #8b42e8;
+}
+
+/* Main area */
+
 .main {
+    position: relative;
     flex: 1 1 auto;
     min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3vw;
+    padding: 1vh 2vw;
+}
+
+/* Side information panels */
+
+.side-panel {
+    width: 20%;
+    max-width: 280px;
+    min-width: 160px;
+    padding: 2vh 1.5vw;
+    border: 1px solid rgba(166,103,255,.35);
+    border-radius: 12px;
+    background: linear-gradient(145deg, rgba(40,20,65,.72), rgba(12,9,23,.85));
+    box-shadow: 0 0 24px rgba(120,45,200,.12), inset 0 0 20px rgba(150,70,255,.04);
+}
+
+.panel-heading {
+    color: #c58cff;
+    font-size: 1.7vh;
+    font-weight: bold;
+    letter-spacing: .16em;
+    padding-bottom: 1.2vh;
+    border-bottom: 1px solid rgba(166,103,255,.25);
+    margin-bottom: 1.6vh;
+}
+
+.panel-label {
+    font-size: 1.45vh;
+    color: #9385a8;
+    letter-spacing: .12em;
+    margin-bottom: .5vh;
+}
+
+.panel-value {
+    font-size: 2.5vh;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 1.7vh;
+    text-shadow: 0 0 10px rgba(180,120,255,.3);
+}
+
+.panel-value.gold {
+    color: var(--gold);
+    text-shadow: 0 0 12px rgba(255,196,65,.45);
+}
+
+.panel-line {
+    height: 3px;
+    width: 100%;
+    background: rgba(255,255,255,.07);
+    margin: 1vh 0 1.5vh;
+    overflow: hidden;
+}
+
+.panel-line span {
+    display: block;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(90deg, #7624c8, #c18aff);
+    box-shadow: 0 0 10px #a855f7;
+}
+
+.panel-line.gold span {
+    width: 85%;
+    background: linear-gradient(90deg, #d88b19, #ffe58b);
+    box-shadow: 0 0 10px #ffcb50;
+}
+
+/* Central launcher */
+
+.center {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 2.5vh;
-    padding: 1vh 0;
+    position: relative;
 }
 
-.status-panel {
-    width: 70%;
-    max-width: 720px;
-    display: flex;
-    justify-content: space-between;
-    gap: 2vw;
-}
-
-.status-item {
-    flex: 1;
-    min-width: 0;
-    padding: 1.4vh 1.5vw;
-    border: 1px solid rgba(166,107,255,.3);
-    border-radius: 12px;
-    background: rgba(255,255,255,.045);
+.core-label {
+    font-size: 1.8vh;
+    color: #bda6d8;
+    letter-spacing: .35em;
+    margin-bottom: 2vh;
     text-align: center;
 }
 
-.status-label {
-    color: #9d91b0;
-    font-size: 1.5vh;
-    letter-spacing: .12em;
-    margin-bottom: .6vh;
-}
-
-.status-value {
-    color: #fff;
-    font-size: 2.3vh;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-#connection {
-    color: #d9b65d;
+.button-frame {
+    position: relative;
+    width: 72%;
+    max-width: 650px;
+    height: 27vh;
+    max-height: 270px;
+    min-height: 125px;
+    padding: 5px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #8b42dc, #ffda72, #8b42dc);
+    box-shadow:
+        0 0 12px rgba(255,205,80,.65),
+        0 0 32px rgba(255,190,40,.28),
+        0 0 65px rgba(140,50,220,.25);
+    animation: frameGlow 3s ease-in-out infinite alternate;
 }
 
 .launch-button {
-    width: 54%;
-    max-width: 560px;
-    height: 17vh;
-    min-height: 90px;
-    border: 2px solid #e6bd54;
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(255,225,140,.7);
     border-radius: 18px;
-    background: linear-gradient(145deg, #29200c, #100e0b 65%);
-    color: #ffd76a;
-    font-size: 5.2vh;
-    font-weight: 900;
-    letter-spacing: .13em;
-    text-shadow: 0 0 12px rgba(255,205,70,.9);
-    box-shadow:
-        0 0 12px rgba(255,197,55,.35),
-        0 0 35px rgba(255,197,55,.16),
-        inset 0 0 22px rgba(255,197,55,.08);
     outline: none;
     cursor: pointer;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255,204,85,.18), transparent 60%),
+        linear-gradient(145deg, #241907, #0d0a0b 60%, #1a1020);
+    color: #ffda72;
+    font-size: 7vh;
+    font-weight: 900;
+    letter-spacing: .16em;
+    text-shadow:
+        0 0 8px #ffc94e,
+        0 0 20px rgba(255,187,40,.8),
+        0 0 40px rgba(255,165,20,.35);
+    box-shadow: inset 0 0 35px rgba(255,190,40,.10);
     transition: .15s ease;
 }
 
 .launch-button:focus,
 .launch-button:active {
-    border-color: #fff0b0;
-    background: linear-gradient(145deg, #49360c, #171006);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255,220,110,.3), transparent 65%),
+        linear-gradient(145deg, #48300b, #17100b 65%, #25132c);
+    border-color: #fff1b5;
     box-shadow:
-        0 0 20px rgba(255,210,75,.8),
-        0 0 55px rgba(255,190,35,.35),
-        inset 0 0 25px rgba(255,220,100,.18);
+        inset 0 0 40px rgba(255,205,70,.2),
+        0 0 18px #ffd45e,
+        0 0 55px rgba(255,190,40,.65);
     transform: scale(1.025);
 }
 
-.launch-caption {
-    color: #9b91aa;
-    font-size: 1.7vh;
-    letter-spacing: .12em;
+.button-caption {
+    margin-top: 2.5vh;
+    color: #c1a8df;
+    font-size: 1.8vh;
+    font-weight: bold;
+    letter-spacing: .22em;
     text-align: center;
 }
 
+.button-caption span {
+    color: #ffd45e;
+    text-shadow: 0 0 12px rgba(255,205,75,.6);
+}
+
+/* Decorative terminal bars */
+
+.terminal-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1vw;
+    margin-top: 2vh;
+    width: 60%;
+}
+
+.terminal-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #a855f7;
+    box-shadow: 0 0 10px #a855f7;
+}
+
+.terminal-text {
+    color: #8f7ba8;
+    font-size: 1.4vh;
+    letter-spacing: .16em;
+    white-space: nowrap;
+}
+
+/* Footer */
+
 .footer {
-    flex: 0 0 auto;
+    position: relative;
+    flex: 0 0 23%;
+    min-height: 0;
     width: 100%;
     padding: 1.5vh 2vw;
-    border: 1px solid rgba(166,107,255,.35);
-    border-radius: 12px;
-    background: rgba(25,18,39,.88);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     text-align: center;
     direction: rtl;
-    line-height: 1.65;
-    overflow: hidden;
+    border: 1px solid rgba(173,110,255,.55);
+    border-radius: 14px;
+    background:
+        linear-gradient(110deg, rgba(35,18,55,.96), rgba(15,10,27,.96), rgba(35,18,55,.96));
+    box-shadow:
+        0 0 18px rgba(130,55,220,.18),
+        inset 0 0 28px rgba(140,65,220,.07);
+}
+
+.footer:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    width: 76%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #a855f7, #ffd45e, #a855f7, transparent);
+    box-shadow: 0 0 12px #a855f7;
 }
 
 .footer-title {
-    color: #c69aff;
-    font-size: 2.1vh;
-    font-weight: bold;
-    margin-bottom: .5vh;
+    color: #d4aaff;
+    font-size: 2.8vh;
+    font-weight: 900;
+    margin-bottom: 1vh;
+    text-shadow: 0 0 12px rgba(180,110,255,.5);
 }
 
 .footer-info {
-    color: #eee8f7;
-    font-size: 1.75vh;
+    color: #fff;
+    font-size: 2.2vh;
     font-weight: bold;
+    line-height: 1.55;
 }
 
 .footer-phones {
-    color: #e5c56d;
-    font-size: 2vh;
-    font-weight: bold;
     direction: ltr;
-    margin-top: .5vh;
+    color: #ffda72;
+    font-size: 2.6vh;
+    font-weight: 900;
+    letter-spacing: .08em;
+    margin-top: 1vh;
+    text-shadow: 0 0 12px rgba(255,205,70,.45);
 }
 
-/* Shorter browser viewports */
-@media screen and (max-height: 650px) {
+/* Animation */
+
+@keyframes frameGlow {
+    from {
+        box-shadow: 0 0 12px rgba(255,205,80,.45),
+                    0 0 30px rgba(255,190,40,.18),
+                    0 0 55px rgba(140,50,220,.18);
+    }
+    to {
+        box-shadow: 0 0 18px rgba(255,220,110,.8),
+                    0 0 42px rgba(255,190,40,.35),
+                    0 0 75px rgba(140,50,220,.32);
+    }
+}
+
+/* Smaller PS4 browser viewports */
+
+@media screen and (max-height: 800px) {
     .screen {
         padding: 1vh 2.5vw;
     }
 
     .header {
-        padding-top: 0;
+        flex-basis: 14%;
     }
 
     .brand {
-        font-size: 3.6vh;
+        font-size: 4.6vh;
     }
 
     .main {
-        gap: 1.5vh;
+        gap: 2vw;
+    }
+
+    .button-frame {
+        height: 24vh;
     }
 
     .launch-button {
-        height: 15vh;
-        font-size: 4.5vh;
+        font-size: 6.2vh;
     }
 
     .footer {
-        padding: .8vh 1.5vw;
+        flex-basis: 24%;
+        padding: 1vh 1.5vw;
     }
 
     .footer-title {
-        font-size: 1.8vh;
+        font-size: 2.5vh;
     }
 
     .footer-info {
-        font-size: 1.5vh;
+        font-size: 2vh;
     }
 
     .footer-phones {
-        font-size: 1.7vh;
+        font-size: 2.3vh;
     }
 }
 
-/* Narrower screens */
-@media screen and (max-width: 800px) {
-    .status-panel {
-        width: 90%;
+@media screen and (max-width: 1100px) {
+    .side-panel {
+        min-width: 130px;
+        padding: 1.5vh 1vw;
     }
 
-    .launch-button {
-        width: 75%;
+    .button-frame {
+        width: 85%;
+    }
+}
+
+@media screen and (max-height: 600px) {
+    .side-panel {
+        display: none;
+    }
+
+    .center {
+        width: 100%;
     }
 
     .footer-info {
-        font-size: 1.6vh;
+        font-size: 17px;
+    }
+
+    .footer-title {
+        font-size: 20px;
+    }
+
+    .footer-phones {
+        font-size: 20px;
     }
 }
 </style>
@@ -250,45 +533,85 @@ body {
 <body>
 <div class="screen">
 
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
     <header class="header">
         <div class="brand">DERBY <span>GAME CENTER</span></div>
-        <div class="subtitle">PLAYSTATION 4 EXPLOIT HOST</div>
+        <div class="subtitle">PLAYSTATION 4 • EXPLOIT TERMINAL</div>
+        <div class="header-line"></div>
     </header>
 
     <main class="main">
 
-        <div class="status-panel">
-            <div class="status-item">
-                <div class="status-label">FIRMWARE</div>
-                <div class="status-value" id="firmware">DETECTING</div>
+        <section class="side-panel">
+            <div class="panel-heading">SYSTEM INFO</div>
+
+            <div class="panel-label">FIRMWARE VERSION</div>
+            <div class="panel-value" id="firmware">DETECTING</div>
+
+            <div class="panel-label">PLATFORM</div>
+            <div class="panel-value">PS4 / PS4 PRO</div>
+
+            <div class="panel-line"><span></span></div>
+            <div class="panel-label">SYSTEM STATUS</div>
+            <div class="panel-value gold">READY</div>
+        </section>
+
+        <section class="center">
+            <div class="core-label">◆ &nbsp; GOLDHEN LOADER &nbsp; ◆</div>
+
+            <div class="button-frame">
+                <button class="launch-button" id="launch" type="button">
+                    GOLDHEN
+                </button>
             </div>
 
-            <div class="status-item">
-                <div class="status-label">CONNECTION</div>
-                <div class="status-value" id="connection">CHECKING</div>
+            <div class="button-caption" id="message">
+                PRESS <span>✕</span> TO INITIALIZE
             </div>
-        </div>
 
-        <button class="launch-button" id="launch" type="button">
-            GOLDHEN
-        </button>
+            <div class="terminal-strip">
+                <span class="terminal-dot"></span>
+                <span class="terminal-text">DERBY SYSTEM // READY FOR EXECUTION</span>
+                <span class="terminal-dot"></span>
+            </div>
+        </section>
 
-        <div class="launch-caption" id="message">
-            PRESS X TO LAUNCH
-        </div>
+        <section class="side-panel">
+            <div class="panel-heading">NETWORK STATUS</div>
+
+            <div class="panel-label">CONNECTION</div>
+            <div class="panel-value gold" id="connection">CHECKING</div>
+
+            <div class="panel-label">HOST MODE</div>
+            <div class="panel-value">LOCAL / WEB</div>
+
+            <div class="panel-line gold"><span></span></div>
+            <div class="panel-label">LOADER STATUS</div>
+            <div class="panel-value">STANDBY</div>
+        </section>
 
     </main>
 
     <footer class="footer">
         <div class="footer-title">گیم نت دربی</div>
+
         <div class="footer-info">
             تهران-باقرشهر-نبش خیابان شهید منصور لطیفی-گیم نت دربی
         </div>
+
         <div class="footer-info">
             تعمیرات کنسول و دسته بازی - نصب بازی و کپی خور PS4,PS5
         </div>
+
         <div class="footer-phones">
-            09198203742&nbsp;&nbsp; | &nbsp;&nbsp;09123990951
+            09198203742 &nbsp; | &nbsp; 09123990951
         </div>
     </footer>
 
@@ -298,14 +621,13 @@ body {
 (function () {
     var firmware = null;
     var target = "css/latest/index.html";
+    var ua = navigator.userAgent || "";
 
     var patterns = [
         /PlayStation\s*4[\s\/;]+(\d{1,2}\.\d{2})/i,
         /PlayStation;\s*PlayStation\s*4\/(\d{1,2}\.\d{2})/i,
         /PS4[^\d]{0,20}(\d{1,2}\.\d{2})/i
     ];
-
-    var ua = navigator.userAgent || "";
 
     for (var i = 0; i < patterns.length; i++) {
         var match = ua.match(patterns[i]);
@@ -315,81 +637,74 @@ body {
         }
     }
 
-    function setTarget() {
-        if (firmware === null || isNaN(firmware)) {
-            target = "css/latest/index.html";
-            return;
-        }
+    if (firmware === 5.05) {
+        target = "505/index.html";
 
-        if (firmware === 5.05) {
-            target = "505/index.html";
-        } else if (firmware === 6.72) {
-            target = "672/index.html";
-        } else if (firmware >= 7.00 && firmware <= 8.52) {
-            target = "700/version-selector.html";
-        } else if (firmware >= 9.00 && firmware <= 9.60) {
-            target = "900/version-selector.html";
-        } else if (
-            (firmware >= 11.00 && firmware <= 12.02) ||
-            (firmware >= 12.50 && firmware <= 13.00)
-        ) {
-            target = "1300/index.html";
-        } else if (firmware >= 13.02 && firmware <= 13.52) {
-            target = "1352/index.html";
-        } else if (firmware >= 14.00 && firmware <= 14.02) {
-            target = "1400/index.html";
-        } else if (firmware >= 6.00 && firmware <= 11.02) {
-            target = "css/version-selector.html";
-        } else {
-            target = "css/latest/index.html";
-        }
+    } else if (firmware === 6.72) {
+        target = "672/index.html";
+
+    } else if (firmware >= 7.00 && firmware <= 8.52) {
+        target = "700/version-selector.html";
+
+    } else if (firmware >= 9.00 && firmware <= 9.60) {
+        target = "900/version-selector.html";
+
+    } else if (
+        (firmware >= 11.00 && firmware <= 12.02) ||
+        (firmware >= 12.50 && firmware <= 13.00)
+    ) {
+        target = "1300/index.html";
+
+    } else if (firmware >= 13.02 && firmware <= 13.52) {
+        target = "1352/index.html";
+
+    } else if (firmware >= 14.00 && firmware <= 14.02) {
+        target = "1400/index.html";
+
+    } else if (firmware >= 6.00 && firmware <= 11.02) {
+        target = "css/version-selector.html";
     }
 
-    setTarget();
+    document.getElementById("firmware").innerHTML =
+        firmware !== null && !isNaN(firmware)
+        ? firmware.toFixed(2)
+        : "UNKNOWN";
 
-    var firmwareText = document.getElementById("firmware");
-    var connectionText = document.getElementById("connection");
-    var message = document.getElementById("message");
-    var launch = document.getElementById("launch");
-
-    if (firmware !== null && !isNaN(firmware)) {
-        firmwareText.innerHTML = firmware.toFixed(2);
-    } else {
-        firmwareText.innerHTML = "UNKNOWN";
-    }
+    var connection = document.getElementById("connection");
 
     function updateConnection() {
         if (navigator.onLine) {
-            connectionText.innerHTML = "ONLINE";
-            connectionText.style.color = "#70e0a0";
+            connection.innerHTML = "ONLINE";
+            connection.style.color = "#70e0a0";
         } else {
-            connectionText.innerHTML = "OFFLINE";
-            connectionText.style.color = "#e5a45e";
+            connection.innerHTML = "OFFLINE";
+            connection.style.color = "#ffbd65";
         }
     }
 
     updateConnection();
-
     window.addEventListener("online", updateConnection);
     window.addEventListener("offline", updateConnection);
 
+    var launch = document.getElementById("launch");
+    var message = document.getElementById("message");
+
     launch.onclick = function () {
-        message.innerHTML = "LOADING GOLDHEN...";
+        message.innerHTML = "INITIALIZING GOLDHEN...";
         launch.disabled = true;
         window.location.href = target;
     };
 
-    window.addEventListener("load", function () {
-        try {
-            if (window.applicationCache) {
-                window.applicationCache.addEventListener("updateready", function () {
-                    try {
-                        window.applicationCache.swapCache();
-                    } catch (e) {}
-                });
-            }
-        } catch (e) {}
-    });
+    try {
+        if (window.applicationCache) {
+            window.applicationCache.addEventListener("updateready", function () {
+                try {
+                    window.applicationCache.swapCache();
+                } catch (e) {}
+            });
+        }
+    } catch (e) {}
+
 })();
 </script>
 
