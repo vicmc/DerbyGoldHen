@@ -1,133 +1,486 @@
+
 <!DOCTYPE html>
 <html lang="en" manifest="navigation.manifest">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100c06">
 <title>DERBY GAME CENTER | GOLDHEN</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden;background:#0d0818;color:#fff;font-family:Arial,sans-serif;text-align:center}
-body{background:radial-gradient(ellipse at 50% 40%,#2b1752 0,#0d0818 70%)}
-h1{font-size:6.5vh;padding-top:2.5vh;color:#ffd44a;letter-spacing:.6vh}
-h1 span{color:#b79cff}
-.info{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;margin-top:2vh}
-.info div{width:28%;margin:0 1%;border-bottom:3px solid #6f4bc4;padding-bottom:1vh}
-.info small{display:block;color:#b79cff;font-size:2.4vh}
-.info b{display:block;font-size:3.8vh;margin-top:.5vh}
-.wrap{position:relative;width:62%;margin:3.5vh auto 1.5vh;height:16vh}
-.glow{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:10vh;box-shadow:0 0 6vh #ffbf1f;-webkit-animation:p 3s ease-in-out infinite;animation:p 3s ease-in-out infinite}
-@-webkit-keyframes p{0%,100%{opacity:.3}50%{opacity:.9}}
-@keyframes p{0%,100%{opacity:.3}50%{opacity:.9}}
-button{position:relative;width:100%;height:100%;border-radius:10vh;border:.6vh solid #fff0b0;background:linear-gradient(#ffe27a,#d99a0b);color:#24103f;font-size:10vh;font-weight:bold;letter-spacing:1vh;cursor:pointer}
-button:focus,button:hover{outline:0;border-color:#fff;box-shadow:0 0 0 1vh #8d5cff}
-button:disabled{background:#3b354a;border-color:#575066;color:#8d869c;box-shadow:none}
-.off .glow{display:none}
-#alt{display:none;width:auto;height:auto;font-size:2.8vh;letter-spacing:0;padding:.8vh 3vh;margin-bottom:.8vh;background:#241640;color:#e4d8ff;border:3px solid #8d5cff}
-#msg{font-size:2.8vh;min-height:4vh;color:#cdbdff}
-#msg.err{color:#ff9d9d}
-.shop{position:absolute;bottom:0;left:0;width:100%;padding:1.5vh 2% 1vh;border-top:3px solid #d99a0b;background:#170e2a;direction:rtl;font-family:Tahoma,Arial,sans-serif;font-weight:bold}
-.addr{font-size:3.8vh;color:#ffd44a}
-.tel{font-size:5.5vh;direction:ltr;margin:.5vh 0}
-.tel span{margin:0 3vh}
-.srv{font-size:3.2vh;color:#d5c6ff;line-height:1.5}
-.credit{direction:ltr;font-size:1.6vh;color:#776a94;margin-top:.5vh;font-weight:normal}
-.credit a{color:#9a8abf}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #100c06;
+    color: #f5e8c5;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 50% 38%, #39280e 0%, #1b1409 42%, #090806 100%);
+}
+
+body:before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(226,177,65,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(226,177,65,.035) 1px, transparent 1px);
+    background-size: 38px 38px;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    height: 100vh;
+    padding: 2vh 3vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+}
+
+header {
+    width: 100%;
+    padding-top: 1vh;
+}
+
+.brand {
+    color: #fff2ce;
+    font-size: 6.2vh;
+    font-weight: 900;
+    letter-spacing: .65vh;
+    text-shadow:
+        0 0 8px rgba(255,205,91,.45),
+        0 0 22px rgba(255,177,43,.22);
+}
+
+.brand span {
+    color: #e8b94d;
+    text-shadow:
+        0 0 8px #d99c28,
+        0 0 20px rgba(255,190,55,.65),
+        0 0 38px rgba(255,164,20,.3);
+}
+
+.subtitle {
+    margin-top: 1vh;
+    color: #b99a59;
+    font-size: 2.1vh;
+    letter-spacing: .65vh;
+    text-shadow: 0 0 12px rgba(231,180,73,.35);
+}
+
+main {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3vh;
+}
+
+.info-panel {
+    width: 72%;
+    max-width: 850px;
+    display: flex;
+    justify-content: center;
+    gap: 2%;
+}
+
+.info-box {
+    width: 32%;
+    padding: 1.8vh 1vw;
+    background: rgba(35,26,13,.88);
+    border: 1px solid #70521d;
+    border-radius: 12px;
+    box-shadow:
+        inset 0 0 18px rgba(211,157,48,.05),
+        0 0 16px rgba(211,157,48,.08);
+}
+
+.info-box small {
+    display: block;
+    color: #b59a68;
+    font-size: 2vh;
+    letter-spacing: .18vh;
+    text-transform: uppercase;
+}
+
+.info-box strong {
+    display: block;
+    margin-top: .8vh;
+    color: #f1c45c;
+    font-size: 3.5vh;
+    text-shadow:
+        0 0 8px rgba(255,196,73,.7),
+        0 0 18px rgba(255,172,35,.35);
+}
+
+#status {
+    color: #e9d4a5;
+    font-size: 2vh;
+}
+
+.launch-wrap {
+    position: relative;
+    width: 58%;
+    max-width: 650px;
+    height: 17vh;
+    min-height: 85px;
+}
+
+.launch-glow {
+    position: absolute;
+    inset: -10px;
+    border-radius: 25px;
+    background: rgba(238,178,53,.15);
+    filter: blur(17px);
+    animation: pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: .35;
+        transform: scale(.97);
+    }
+    50% {
+        opacity: .95;
+        transform: scale(1.035);
+    }
+}
+
+#go {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 3px solid #ffe6a0;
+    border-radius: 19px;
+    background: linear-gradient(135deg, #ffe58c, #d49a28 55%, #9c6715);
+    color: #241706;
+    font-size: 8vh;
+    font-weight: 900;
+    letter-spacing: .8vh;
+    text-shadow: 0 1px 1px rgba(255,255,255,.3);
+    cursor: pointer;
+    box-shadow:
+        0 0 18px rgba(255,191,61,.55),
+        inset 0 2px 5px rgba(255,255,255,.4),
+        inset 0 -5px 10px rgba(85,48,5,.25);
+    outline: none;
+}
+
+#go:focus,
+#go:focus-visible {
+    outline: 5px solid #fff4cf;
+    outline-offset: 8px;
+    box-shadow:
+        0 0 25px #ffda75,
+        0 0 55px rgba(255,185,45,.8),
+        inset 0 2px 5px rgba(255,255,255,.4);
+    transform: scale(1.035);
+}
+
+#go:active {
+    transform: scale(.98);
+}
+
+#go:disabled {
+    opacity: .5;
+}
+
+#msg {
+    color: #c7ae79;
+    font-size: 2vh;
+    min-height: 3vh;
+    text-shadow: 0 0 8px rgba(231,180,73,.25);
+}
+
+footer {
+    width: 100%;
+    min-height: 23vh;
+    padding: 1.3vh 2vw;
+    border: 2px solid #77571e;
+    border-radius: 15px;
+    background: linear-gradient(120deg, #21180b, #171107, #21180b);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: .6vh;
+    direction: rtl;
+    font-family: Tahoma, Arial, sans-serif;
+    box-shadow:
+        0 0 20px rgba(220,165,50,.13),
+        inset 0 0 20px rgba(220,165,50,.06);
+}
+
+.address {
+    width: 100%;
+    color: #ffe19a;
+    font-size: 3.1vh;
+    font-weight: bold;
+    line-height: 1.5;
+    text-shadow:
+        0 0 8px rgba(255,205,91,.55),
+        0 0 18px rgba(255,177,43,.25);
+}
+
+.services {
+    width: 100%;
+    color: #e8d3a6;
+    font-size: 2.5vh;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.phones {
+    width: 100%;
+    color: #f2c45b;
+    direction: ltr;
+    font-size: 3.6vh;
+    font-weight: 900;
+    letter-spacing: .15vh;
+    text-shadow:
+        0 0 8px rgba(255,194,65,.7),
+        0 0 18px rgba(255,168,30,.4);
+}
+
+@media (max-height: 700px) {
+    .container {
+        padding: 1vh 2vw;
+    }
+
+    .brand {
+        font-size: 5vh;
+    }
+
+    main {
+        gap: 1.5vh;
+    }
+
+    .info-box {
+        padding: 1vh;
+    }
+
+    .launch-wrap {
+        height: 13vh;
+    }
+
+    #go {
+        font-size: 6vh;
+    }
+
+    footer {
+        min-height: 22vh;
+        padding: .7vh 1vw;
+        gap: .2vh;
+    }
+
+    .address {
+        font-size: 2.5vh;
+    }
+
+    .services {
+        font-size: 2vh;
+    }
+
+    .phones {
+        font-size: 3vh;
+    }
+}
 </style>
 </head>
+
 <body>
-<h1>DERBY <span>GAME CENTER</span></h1>
-<div class="info">
-<div><small>PS4 firmware</small><b id="fw">...</b></div>
-<div><small>GoldHEN</small><b id="build">...</b></div>
-<div><small>Loader</small><b id="status">Checking</b></div>
+<div class="container">
+
+<header>
+    <div class="brand">DERBY <span>GAME CENTER</span></div>
+    <div class="subtitle">GOLDHEN LOADER</div>
+</header>
+
+<main>
+    <div class="info-panel">
+        <div class="info-box">
+            <small>PS4 Firmware</small>
+            <strong id="fw">CHECKING</strong>
+        </div>
+
+        <div class="info-box">
+            <small>GoldHEN</small>
+            <strong id="build">B18.14</strong>
+        </div>
+
+        <div class="info-box">
+            <small>Connection</small>
+            <strong id="status">READY</strong>
+        </div>
+    </div>
+
+    <div class="launch-wrap">
+        <div class="launch-glow"></div>
+        <button id="go" type="button" disabled>GOLDHEN</button>
+    </div>
+
+    <p id="msg">Preparing launcher...</p>
+</main>
+
+<footer lang="fa">
+    <div class="address">
+        تهران-باقرشهر-نبش خیابان شهید منصور لطیفی-گیم نت دربی
+    </div>
+
+    <div class="services">
+        تعمیرات کنسول و دسته بازی - نصب بازی و کپی خور PS4,PS5
+    </div>
+
+    <div class="phones">
+        09198203742 &nbsp; | &nbsp; 09123990951
+    </div>
+</footer>
+
 </div>
-<div class="wrap off" id="wrap"><div class="glow"></div><button id="go" type="button" disabled>GOLDHEN</button></div>
-<button id="alt" type="button">Backup: GoldHEN v2.4b18.10</button>
-<p id="msg">Preparing loader...</p>
-<div class="shop" lang="fa">
-<p class="addr">تهران-باقرشهر-نبش خیابان شهید منصور لطیفی-گیم نت دربی</p>
-<p class="tel"><span>09123990951</span><span>09198203742</span></p>
-<p class="srv">تعمیرات کنسول، دسته<br>نصب بازی و کپی خور PS5 و PS4</p>
-<p class="credit">Host: <a href="https://t.me/sudoBlackArch">BlackArch</a> | <a href="https://t.me/PlayStation_Pulse">PlayStation Pulse</a></p>
-</div>
+
 <script>
-(function(){
-function $(id){return document.getElementById(id)}
-function detect(){
-  var m=(navigator.userAgent||"").match(/PlayStation\s*4[\s\/;]+(\d{1,2}\.\d{2})/i);
-  return m?m[1]:null;
-}
-function route(s){
-  var v=parseFloat(s),B="v2.4b18.14";
-  function h(p){return {path:p,build:B}}
-  if(v===5.05)return h("505/index.html");
-  if(v===6.72)return h("672/index.html");
-  if(v>=7&&v<=8.52)return h("700/cache.html");
-  if(v>=9&&v<=9.6)return h("900/cache.html");
-  if((v>=11&&v<=12.02)||(v>=12.5&&v<=13))return h("1300/index.html");
-  if(v>=13.02&&v<=13.52)return h("1352/index.html");
-  if(v>=14&&v<=14.02)return h("1400/index.html");
-  if(v>=6&&v<=11.02)return h("css/latest/index.html");
-  return null;
-}
-var fw=detect(),host=fw&&route(fw),btn=$("go"),ready=false;
-/* detection failed: GOLDHEN opens the b18.10 host (owner's choice) */
-if(!fw)host={path:"css/stable/index.html",build:"v2.4b18.10"};
-function say(status,text,bad){
-  $("status").innerHTML=status;$("msg").innerHTML=text;$("msg").className=bad?"err":"";
-}
-$("fw").innerHTML=fw||"Unknown";
-/* 505 and 672 offer their GoldHEN choice on their own page */
-$("build").innerHTML=host?(fw==="5.05"||fw==="6.72"?"On host page":host.build):"None";
-if(!host){
-  say("Stopped","Firmware "+fw+" is not supported. Nothing was launched.",true);
-  $("status").style.color="#ff9d9d";
-}
-function enable(status,text){
-  if(!host)return;
-  ready=true;btn.disabled=false;$("wrap").className="wrap";say(status,fw?text:"Firmware not detected. X starts the b18.10 backup.",!fw);btn.focus();
-}
-btn.onclick=function(){
-  if(!ready)return;
-  try{localStorage.setItem("selectedGoldHENVersion",host.build)}catch(e){}
-  location.href=host.path;
-};
-/* b18.10 backup: only where a host for it exists. Never starts by itself. */
-var v=parseFloat(fw),alt=null;
-if(fw&&host){
-  if(host.path.indexOf("700/")===0)alt="700/cache5.html";
-  else if(host.path.indexOf("900/")===0)alt="900/cache5.html";
-  else if(v>=6&&v<=11.02&&v!==6.72)alt="css/stable/index.html";
-}
-if(alt){
-  $("alt").style.display="inline-block";
-  $("alt").onclick=function(){
-    try{localStorage.setItem("selectedGoldHENVersion","v2.4b18.10")}catch(e){}
-    location.href=alt;
-  };
-}
-/* Pure cache installers (700/900) have no exploit logic, so we can
-   safely pre-load the matched one in the background once, online. */
-if(host&&(host.path==="700/cache.html"||host.path==="900/cache.html")){
-  var pre=document.createElement("iframe");
-  pre.style.display="none";
-  pre.src=host.path;
-  document.body.appendChild(pre);
-}
-var c=window.applicationCache;
-if(!host){}
-else if(!c){enable("Online only","Press X to start. Offline saving is not available here.")}
-else{
-  var ok=function(){enable("Ready","Press X to start")};
-  c.addEventListener("downloading",function(){if(!ready)say("Saving","Saving the menu for offline use...")},false);
-  c.addEventListener("cached",ok,false);
-  c.addEventListener("noupdate",ok,false);
-  c.addEventListener("updateready",function(){try{c.swapCache()}catch(e){}ok()},false);
-  c.addEventListener("obsolete",function(){enable("Online only","Offline copy was removed")},false);
-  c.addEventListener("error",function(){enable("Ready","Could not update the offline menu. Press X to start.")},false);
-  if(c.status===c.IDLE)ok();
-  setTimeout(function(){if(!ready)enable("Ready","Offline save not confirmed. Press X to start.")},15000);
-}
+(function () {
+    function $(id) {
+        return document.getElementById(id);
+    }
+
+    var FALLBACK = {
+        path: "css/latest/index.html",
+        build: "B18.14"
+    };
+
+    function detectFirmware() {
+        var ua = navigator.userAgent || "";
+        var patterns = [
+            /PlayStation\s*4[\s\/;]+(\d{1,2}\.\d{2})/i,
+            /PlayStation;\s*PlayStation\s*4\/(\d{1,2}\.\d{2})/i,
+            /PS4[^\d]{0,20}(\d{1,2}\.\d{2})/i
+        ];
+
+        for (var i = 0; i < patterns.length; i++) {
+            var match = ua.match(patterns[i]);
+            if (match) {
+                var value = parseFloat(match[1]);
+                if (!isNaN(value)) return value;
+            }
+        }
+
+        return null;
+    }
+
+    function routeFirmware(v) {
+        if (v === null) return FALLBACK;
+
+        if (v === 5.05)
+            return {path:"505/index.html",build:"HOST"};
+
+        if (v === 6.72)
+            return {path:"672/index.html",build:"HOST"};
+
+        if (v >= 7.00 && v <= 8.52)
+            return {path:"700/version-selector.html",build:"SELECT"};
+
+        if (v >= 9.00 && v <= 9.60)
+            return {path:"900/version-selector.html",build:"SELECT"};
+
+        if (
+            (v >= 11.00 && v <= 12.02) ||
+            (v >= 12.50 && v <= 13.00)
+        )
+            return {path:"1300/index.html",build:"B18.14"};
+
+        if (v >= 13.02 && v <= 13.52)
+            return {path:"1352/index.html",build:"B18.14"};
+
+        if (v >= 14.00 && v <= 14.02)
+            return {path:"1400/index.html",build:"B18.14"};
+
+        if (v >= 6.00 && v <= 11.02)
+            return {path:"css/version-selector.html",build:"SELECT"};
+
+        return FALLBACK;
+    }
+
+    var firmware = detectFirmware();
+    var host = routeFirmware(firmware);
+    var button = $("go");
+
+    $("fw").textContent =
+        firmware === null ? "UNKNOWN" : firmware.toFixed(2);
+
+    $("build").textContent = host.build;
+
+    if (firmware === null) {
+        $("msg").textContent =
+            "Firmware not detected. B18.14 fallback selected.";
+    } else {
+        $("msg").textContent = "Correct host selected. Press X to launch.";
+    }
+
+    button.disabled = false;
+    button.focus();
+
+    button.onclick = function () {
+        button.disabled = true;
+        $("msg").textContent = "Opening GoldHEN host...";
+        window.location.href = host.path;
+    };
+
+    function updateConnection() {
+        $("status").textContent =
+            navigator.onLine ? "ONLINE" : "OFFLINE";
+
+        if (!navigator.onLine) {
+            $("msg").textContent =
+                "Offline mode. Opening the cached host if available.";
+        }
+    }
+
+    window.addEventListener("online", updateConnection);
+    window.addEventListener("offline", updateConnection);
+    updateConnection();
+
+    // AppCache updates the launcher automatically while online.
+    var cache = window.applicationCache;
+
+    if (cache) {
+        cache.addEventListener("downloading", function () {
+            $("msg").textContent = "Updating offline launcher...";
+        }, false);
+
+        cache.addEventListener("cached", function () {
+            $("msg").textContent = "Launcher saved for offline use.";
+        }, false);
+
+        cache.addEventListener("updateready", function () {
+            try {
+                cache.swapCache();
+                $("msg").textContent = "Offline launcher updated.";
+            } catch (e) {}
+        }, false);
+
+        cache.addEventListener("error", function () {
+            $("msg").textContent =
+                "Cache update unavailable. Existing launcher remains usable.";
+        }, false);
+    }
 })();
 </script>
 </body>
