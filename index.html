@@ -21,452 +21,391 @@ html, body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
-body {
-    height: 100vh;
-}
-
 :root {
-    --violet: #a855f7;
-    --purple: #7925db;
+    --purple: #a855f7;
+    --violet: #7020c9;
     --gold: #ffd45e;
-    --gold2: #ffae22;
-    --muted: #a99bbd;
+    --muted: #b4a2cb;
 }
 
 .screen {
     position: relative;
-    isolation: isolate;
     width: 100%;
     height: 100vh;
-    padding: 2vh 3vw;
+    height: 100%;
+    padding: 2vh 2.5vw;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 1.5vh;
     overflow: hidden;
     background:
-        radial-gradient(ellipse at 50% 48%, rgba(116,34,190,.20), transparent 48%),
-        radial-gradient(ellipse at 50% 100%, rgba(255,175,35,.09), transparent 45%),
-        linear-gradient(135deg, #080611, #0c0716 50%, #05040b);
+        radial-gradient(ellipse at 50% 50%, #25103d 0%, transparent 52%),
+        radial-gradient(ellipse at 10% 90%, #24103b 0%, transparent 40%),
+        radial-gradient(ellipse at 90% 10%, #30200d 0%, transparent 35%),
+        #070610;
 }
 
-/* Background grid */
+/* Circuit grid */
 
 .screen:before {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: -1;
     pointer-events: none;
-    background-image:
-        linear-gradient(rgba(155,90,255,.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(155,90,255,.055) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: linear-gradient(to bottom, transparent, black 20%, black 85%, transparent);
+    background:
+        linear-gradient(rgba(168,85,247,.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168,85,247,.09) 1px, transparent 1px);
+    background-size: 42px 42px;
+    opacity: .55;
 }
 
 .screen:after {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: 5;
     pointer-events: none;
-    opacity: .15;
     background: repeating-linear-gradient(
-        to bottom,
+        0deg,
         transparent 0px,
-        transparent 3px,
-        rgba(255,255,255,.035) 4px
+        transparent 4px,
+        rgba(255,255,255,.025) 5px
     );
+    opacity: .5;
 }
 
-/* Neon background ornaments */
-
-.orb {
-    position: absolute;
-    z-index: -1;
-    width: 34vw;
-    height: 34vw;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: .12;
-    pointer-events: none;
-}
-
-.orb.one {
-    background: #a020ff;
-    left: -15vw;
-    top: 15vh;
-}
-
-.orb.two {
-    background: #ffb52e;
-    right: -15vw;
-    bottom: 5vh;
-}
-
-.corner {
-    position: absolute;
-    width: 75px;
-    height: 75px;
-    border-color: rgba(177,103,255,.6);
-    pointer-events: none;
+.content {
+    position: relative;
     z-index: 1;
-}
-
-.corner.tl {
-    top: 12px;
-    left: 12px;
-    border-top: 2px solid;
-    border-left: 2px solid;
-}
-
-.corner.tr {
-    top: 12px;
-    right: 12px;
-    border-top: 2px solid;
-    border-right: 2px solid;
-}
-
-.corner.bl {
-    bottom: 12px;
-    left: 12px;
-    border-bottom: 2px solid;
-    border-left: 2px solid;
-}
-
-.corner.br {
-    bottom: 12px;
-    right: 12px;
-    border-bottom: 2px solid;
-    border-right: 2px solid;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5vh;
 }
 
 /* Header */
 
 .header {
-    position: relative;
-    flex: 0 0 15%;
+    height: 15%;
+    min-height: 90px;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    text-align: center;
+    justify-content: space-between;
+    padding: 0 3vw;
+    border: 1px solid rgba(168,85,247,.55);
+    border-radius: 15px;
+    background: linear-gradient(100deg, rgba(34,15,55,.9), rgba(12,9,24,.85));
+    box-shadow: 0 0 24px rgba(144,65,230,.18);
 }
 
 .brand {
-    font-size: 5.2vh;
+    font-size: 5.1vh;
     font-weight: 900;
-    letter-spacing: .18em;
-    line-height: 1.15;
-    color: #fff;
-    text-shadow: 0 0 16px rgba(255,255,255,.2);
+    letter-spacing: .12em;
+    white-space: nowrap;
+    text-shadow: 0 0 15px rgba(255,255,255,.25);
 }
 
 .brand span {
-    color: #bd83ff;
-    text-shadow:
-        0 0 8px #9b4dff,
-        0 0 22px rgba(160,70,255,.8);
+    color: #c18aff;
+    text-shadow: 0 0 12px #a855f7, 0 0 28px #7020c9;
 }
 
-.subtitle {
-    margin-top: 1vh;
+.header-right {
+    text-align: right;
+}
+
+.header-tag {
     font-size: 1.8vh;
     font-weight: bold;
-    letter-spacing: .38em;
-    color: #b9a6d1;
+    letter-spacing: .2em;
+    color: var(--gold);
+    text-shadow: 0 0 12px rgba(255,212,94,.5);
 }
 
-.header-line {
-    width: 36%;
-    height: 2px;
-    margin-top: 1.5vh;
-    background: linear-gradient(90deg, transparent, #8b42e8, #ffd45e, #8b42e8, transparent);
-    box-shadow: 0 0 12px #8b42e8;
+.header-sub {
+    font-size: 1.5vh;
+    color: var(--muted);
+    margin-top: .7vh;
+    letter-spacing: .12em;
 }
 
-/* Main area */
+/* Main grid */
 
 .main {
-    position: relative;
-    flex: 1 1 auto;
+    flex: 1;
     min-height: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 3vw;
-    padding: 1vh 2vw;
+    display: grid;
+    grid-template-columns: 22% 56% 22%;
+    gap: 1.5vw;
 }
 
-/* Side information panels */
+/* Side panels */
 
-.side-panel {
-    width: 20%;
-    max-width: 280px;
-    min-width: 160px;
+.panel {
+    min-width: 0;
     padding: 2vh 1.5vw;
-    border: 1px solid rgba(166,103,255,.35);
-    border-radius: 12px;
-    background: linear-gradient(145deg, rgba(40,20,65,.72), rgba(12,9,23,.85));
-    box-shadow: 0 0 24px rgba(120,45,200,.12), inset 0 0 20px rgba(150,70,255,.04);
+    border: 1px solid rgba(168,85,247,.5);
+    border-radius: 14px;
+    background: linear-gradient(155deg, rgba(35,17,58,.94), rgba(10,8,20,.95));
+    box-shadow: inset 0 0 25px rgba(168,85,247,.06),
+                0 0 20px rgba(120,40,200,.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
 }
 
-.panel-heading {
+.panel-title {
     color: #c58cff;
-    font-size: 1.7vh;
+    font-size: 2.1vh;
+    font-weight: 900;
+    letter-spacing: .13em;
+    padding-bottom: 1.5vh;
+    border-bottom: 1px solid rgba(168,85,247,.4);
+}
+
+.info-label {
+    color: #a996bf;
+    font-size: 1.65vh;
     font-weight: bold;
-    letter-spacing: .16em;
-    padding-bottom: 1.2vh;
-    border-bottom: 1px solid rgba(166,103,255,.25);
-    margin-bottom: 1.6vh;
+    letter-spacing: .1em;
+    margin-bottom: .6vh;
 }
 
-.panel-label {
-    font-size: 1.45vh;
-    color: #9385a8;
-    letter-spacing: .12em;
-    margin-bottom: .5vh;
+.info-value {
+    color: white;
+    font-size: 2.8vh;
+    font-weight: 900;
+    text-shadow: 0 0 12px rgba(168,85,247,.45);
+    overflow-wrap: anywhere;
 }
 
-.panel-value {
-    font-size: 2.5vh;
-    font-weight: bold;
-    color: #fff;
-    margin-bottom: 1.7vh;
-    text-shadow: 0 0 10px rgba(180,120,255,.3);
-}
-
-.panel-value.gold {
+.info-value.gold {
     color: var(--gold);
-    text-shadow: 0 0 12px rgba(255,196,65,.45);
+    text-shadow: 0 0 12px rgba(255,212,94,.65);
 }
 
-.panel-line {
-    height: 3px;
+.meter {
     width: 100%;
-    background: rgba(255,255,255,.07);
-    margin: 1vh 0 1.5vh;
+    height: 7px;
+    border-radius: 10px;
+    background: #21152e;
     overflow: hidden;
 }
 
-.panel-line span {
+.meter span {
     display: block;
-    width: 65%;
     height: 100%;
-    background: linear-gradient(90deg, #7624c8, #c18aff);
-    box-shadow: 0 0 10px #a855f7;
+    width: 80%;
+    background: linear-gradient(90deg, #7020c9, #c18aff);
+    box-shadow: 0 0 12px #a855f7;
 }
 
-.panel-line.gold span {
-    width: 85%;
-    background: linear-gradient(90deg, #d88b19, #ffe58b);
-    box-shadow: 0 0 10px #ffcb50;
+.meter.gold span {
+    background: linear-gradient(90deg, #bd781d, #ffe68a);
+    box-shadow: 0 0 12px #ffd45e;
 }
 
-/* Central launcher */
+/* Center launch area */
 
-.center {
-    flex: 1 1 auto;
+.launch-zone {
     min-width: 0;
-    height: 100%;
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    position: relative;
+    border: 1px solid rgba(168,85,247,.3);
+    border-radius: 18px;
+    background: rgba(9,7,18,.48);
+    overflow: hidden;
+}
+
+.launch-zone:before {
+    content: "";
+    position: absolute;
+    width: 75%;
+    height: 75%;
+    border: 1px dashed rgba(168,85,247,.3);
+    border-radius: 50%;
+    box-shadow: 0 0 45px rgba(130,50,220,.15);
+}
+
+.launch-zone:after {
+    content: "";
+    position: absolute;
+    width: 55%;
+    height: 55%;
+    border: 1px solid rgba(255,212,94,.15);
+    border-radius: 50%;
 }
 
 .core-label {
-    font-size: 1.8vh;
-    color: #bda6d8;
-    letter-spacing: .35em;
-    margin-bottom: 2vh;
-    text-align: center;
+    z-index: 1;
+    font-size: 2.1vh;
+    color: #d4b2ff;
+    letter-spacing: .3em;
+    font-weight: bold;
+    margin-bottom: 3vh;
+    text-shadow: 0 0 12px #a855f7;
 }
 
 .button-frame {
     position: relative;
-    width: 72%;
-    max-width: 650px;
-    height: 27vh;
-    max-height: 270px;
-    min-height: 125px;
+    z-index: 2;
+    width: 82%;
+    height: 28vh;
+    min-height: 135px;
+    max-height: 300px;
     padding: 5px;
     border-radius: 22px;
-    background: linear-gradient(120deg, #8b42dc, #ffda72, #8b42dc);
-    box-shadow:
-        0 0 12px rgba(255,205,80,.65),
-        0 0 32px rgba(255,190,40,.28),
-        0 0 65px rgba(140,50,220,.25);
-    animation: frameGlow 3s ease-in-out infinite alternate;
+    background: linear-gradient(120deg, #8b39e0, #ffe28b, #8b39e0);
+    box-shadow: 0 0 15px #ffd45e,
+                0 0 35px rgba(255,190,45,.55),
+                0 0 70px rgba(155,60,240,.35);
+    animation: energy 2.5s ease-in-out infinite alternate;
 }
 
 .launch-button {
     width: 100%;
     height: 100%;
-    border: 1px solid rgba(255,225,140,.7);
+    border: 1px solid #fff0b3;
     border-radius: 18px;
     outline: none;
-    cursor: pointer;
+    color: #ffe28b;
     background:
-        radial-gradient(ellipse at 50% 0%, rgba(255,204,85,.18), transparent 60%),
-        linear-gradient(145deg, #241907, #0d0a0b 60%, #1a1020);
-    color: #ffda72;
-    font-size: 7vh;
+        radial-gradient(ellipse at 50% 0%, rgba(255,212,94,.25), transparent 65%),
+        linear-gradient(145deg, #34220a, #100b0b 65%, #21102d);
+    font-size: 7.2vh;
     font-weight: 900;
     letter-spacing: .16em;
-    text-shadow:
-        0 0 8px #ffc94e,
-        0 0 20px rgba(255,187,40,.8),
-        0 0 40px rgba(255,165,20,.35);
-    box-shadow: inset 0 0 35px rgba(255,190,40,.10);
-    transition: .15s ease;
+    text-shadow: 0 0 10px #ffd45e,
+                 0 0 25px #ffb52c,
+                 0 0 45px #ff9e18;
+    box-shadow: inset 0 0 35px rgba(255,205,75,.15);
 }
 
 .launch-button:focus,
 .launch-button:active {
-    background:
-        radial-gradient(ellipse at 50% 0%, rgba(255,220,110,.3), transparent 65%),
-        linear-gradient(145deg, #48300b, #17100b 65%, #25132c);
-    border-color: #fff1b5;
-    box-shadow:
-        inset 0 0 40px rgba(255,205,70,.2),
-        0 0 18px #ffd45e,
-        0 0 55px rgba(255,190,40,.65);
+    background: linear-gradient(145deg, #59400d, #21100a, #321342);
+    box-shadow: inset 0 0 35px rgba(255,212,94,.3),
+                0 0 30px #ffd45e;
     transform: scale(1.025);
 }
 
-.button-caption {
-    margin-top: 2.5vh;
-    color: #c1a8df;
-    font-size: 1.8vh;
+.launch-button:disabled {
+    opacity: .7;
+}
+
+.launch-hint {
+    z-index: 2;
+    margin-top: 3vh;
+    color: #d2b8ed;
+    font-size: 2.1vh;
     font-weight: bold;
-    letter-spacing: .22em;
+    letter-spacing: .2em;
+}
+
+.launch-hint span {
+    color: var(--gold);
+    text-shadow: 0 0 12px var(--gold);
+}
+
+.terminal {
+    z-index: 2;
+    margin-top: 2.5vh;
+    font-family: monospace;
+    font-size: 1.6vh;
+    letter-spacing: .12em;
+    color: #a77bd2;
     text-align: center;
 }
 
-.button-caption span {
-    color: #ffd45e;
-    text-shadow: 0 0 12px rgba(255,205,75,.6);
-}
-
-/* Decorative terminal bars */
-
-.terminal-strip {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1vw;
-    margin-top: 2vh;
-    width: 60%;
-}
-
-.terminal-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #a855f7;
-    box-shadow: 0 0 10px #a855f7;
-}
-
-.terminal-text {
-    color: #8f7ba8;
-    font-size: 1.4vh;
-    letter-spacing: .16em;
-    white-space: nowrap;
+.terminal b {
+    color: #72f0a3;
 }
 
 /* Footer */
 
 .footer {
-    position: relative;
-    flex: 0 0 23%;
-    min-height: 0;
-    width: 100%;
+    height: 25%;
+    min-height: 150px;
     padding: 1.5vh 2vw;
+    border: 1px solid rgba(168,85,247,.65);
+    border-radius: 15px;
+    background: linear-gradient(100deg, rgba(36,17,57,.97), rgba(13,9,25,.97), rgba(36,17,57,.97));
+    box-shadow: 0 0 25px rgba(140,60,220,.17),
+                inset 0 0 30px rgba(168,85,247,.07);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
     direction: rtl;
-    border: 1px solid rgba(173,110,255,.55);
-    border-radius: 14px;
-    background:
-        linear-gradient(110deg, rgba(35,18,55,.96), rgba(15,10,27,.96), rgba(35,18,55,.96));
-    box-shadow:
-        0 0 18px rgba(130,55,220,.18),
-        inset 0 0 28px rgba(140,65,220,.07);
-}
-
-.footer:before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 12%;
-    width: 76%;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, #a855f7, #ffd45e, #a855f7, transparent);
-    box-shadow: 0 0 12px #a855f7;
 }
 
 .footer-title {
-    color: #d4aaff;
-    font-size: 2.8vh;
+    font-size: 3vh;
     font-weight: 900;
+    color: #d3aaff;
+    text-shadow: 0 0 15px #a855f7;
     margin-bottom: 1vh;
-    text-shadow: 0 0 12px rgba(180,110,255,.5);
 }
 
 .footer-info {
-    color: #fff;
-    font-size: 2.2vh;
+    font-size: 2.3vh;
     font-weight: bold;
-    line-height: 1.55;
+    line-height: 1.6;
+    color: #fff;
 }
 
 .footer-phones {
     direction: ltr;
-    color: #ffda72;
-    font-size: 2.6vh;
-    font-weight: 900;
-    letter-spacing: .08em;
     margin-top: 1vh;
-    text-shadow: 0 0 12px rgba(255,205,70,.45);
+    font-size: 2.8vh;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: .1em;
+    text-shadow: 0 0 12px rgba(255,212,94,.6);
 }
 
-/* Animation */
+/* Glow animation */
 
-@keyframes frameGlow {
+@keyframes energy {
     from {
-        box-shadow: 0 0 12px rgba(255,205,80,.45),
-                    0 0 30px rgba(255,190,40,.18),
-                    0 0 55px rgba(140,50,220,.18);
+        box-shadow: 0 0 12px #ffd45e,
+                    0 0 30px rgba(255,190,45,.35),
+                    0 0 55px rgba(155,60,240,.25);
     }
     to {
-        box-shadow: 0 0 18px rgba(255,220,110,.8),
-                    0 0 42px rgba(255,190,40,.35),
-                    0 0 75px rgba(140,50,220,.32);
+        box-shadow: 0 0 22px #ffe99a,
+                    0 0 48px rgba(255,190,45,.65),
+                    0 0 85px rgba(155,60,240,.45);
     }
 }
 
-/* Smaller PS4 browser viewports */
+/* Compact viewport fallback */
 
-@media screen and (max-height: 800px) {
+@media (max-height: 700px) {
     .screen {
-        padding: 1vh 2.5vw;
+        padding: 1vh 2vw;
+        gap: 1vh;
+    }
+
+    .content {
+        gap: 1vh;
     }
 
     .header {
-        flex-basis: 14%;
+        height: 13%;
+        min-height: 65px;
     }
 
     .brand {
-        font-size: 4.6vh;
+        font-size: 4.3vh;
     }
 
-    .main {
-        gap: 2vw;
+    .panel {
+        padding: 1vh 1vw;
     }
 
     .button-frame {
@@ -474,57 +413,32 @@ body {
     }
 
     .launch-button {
-        font-size: 6.2vh;
+        font-size: 6vh;
     }
 
     .footer {
-        flex-basis: 24%;
-        padding: 1vh 1.5vw;
-    }
-
-    .footer-title {
-        font-size: 2.5vh;
+        height: 24%;
+        min-height: 125px;
     }
 
     .footer-info {
         font-size: 2vh;
     }
+}
 
-    .footer-phones {
+@media (max-width: 1000px) {
+    .main {
+        grid-template-columns: 19% 62% 19%;
+        gap: 1vw;
+    }
+
+    .panel {
+        padding-left: .8vw;
+        padding-right: .8vw;
+    }
+
+    .info-value {
         font-size: 2.3vh;
-    }
-}
-
-@media screen and (max-width: 1100px) {
-    .side-panel {
-        min-width: 130px;
-        padding: 1.5vh 1vw;
-    }
-
-    .button-frame {
-        width: 85%;
-    }
-}
-
-@media screen and (max-height: 600px) {
-    .side-panel {
-        display: none;
-    }
-
-    .center {
-        width: 100%;
-    }
-
-    .footer-info {
-        font-size: 17px;
-    }
-
-    .footer-title {
-        font-size: 20px;
-    }
-
-    .footer-phones {
-        font-size: 20px;
     }
 }
 </style>
@@ -532,39 +446,41 @@ body {
 
 <body>
 <div class="screen">
-
-    <div class="orb one"></div>
-    <div class="orb two"></div>
-
-    <div class="corner tl"></div>
-    <div class="corner tr"></div>
-    <div class="corner bl"></div>
-    <div class="corner br"></div>
+<div class="content">
 
     <header class="header">
         <div class="brand">DERBY <span>GAME CENTER</span></div>
-        <div class="subtitle">PLAYSTATION 4 • EXPLOIT TERMINAL</div>
-        <div class="header-line"></div>
+        <div class="header-right">
+            <div class="header-tag">GOLDHEN SYSTEM</div>
+            <div class="header-sub">PLAYSTATION 4 // EXPLOIT TERMINAL</div>
+        </div>
     </header>
 
     <main class="main">
 
-        <section class="side-panel">
-            <div class="panel-heading">SYSTEM INFO</div>
+        <section class="panel">
+            <div class="panel-title">SYSTEM INFO</div>
 
-            <div class="panel-label">FIRMWARE VERSION</div>
-            <div class="panel-value" id="firmware">DETECTING</div>
+            <div>
+                <div class="info-label">FIRMWARE VERSION</div>
+                <div class="info-value" id="firmware">DETECTING</div>
+            </div>
 
-            <div class="panel-label">PLATFORM</div>
-            <div class="panel-value">PS4 / PS4 PRO</div>
+            <div>
+                <div class="info-label">CONSOLE</div>
+                <div class="info-value">PLAYSTATION 4</div>
+            </div>
 
-            <div class="panel-line"><span></span></div>
-            <div class="panel-label">SYSTEM STATUS</div>
-            <div class="panel-value gold">READY</div>
+            <div class="meter"><span></span></div>
+
+            <div>
+                <div class="info-label">SYSTEM STATUS</div>
+                <div class="info-value gold">READY</div>
+            </div>
         </section>
 
-        <section class="center">
-            <div class="core-label">◆ &nbsp; GOLDHEN LOADER &nbsp; ◆</div>
+        <section class="launch-zone">
+            <div class="core-label">◆ &nbsp; EXPLOIT CONTROL CENTER &nbsp; ◆</div>
 
             <div class="button-frame">
                 <button class="launch-button" id="launch" type="button">
@@ -572,49 +488,52 @@ body {
                 </button>
             </div>
 
-            <div class="button-caption" id="message">
+            <div class="launch-hint" id="message">
                 PRESS <span>✕</span> TO INITIALIZE
             </div>
 
-            <div class="terminal-strip">
-                <span class="terminal-dot"></span>
-                <span class="terminal-text">DERBY SYSTEM // READY FOR EXECUTION</span>
-                <span class="terminal-dot"></span>
+            <div class="terminal">
+                [ DERBY CORE ] &nbsp; <b>● ONLINE</b> &nbsp; [ READY ]
             </div>
         </section>
 
-        <section class="side-panel">
-            <div class="panel-heading">NETWORK STATUS</div>
+        <section class="panel">
+            <div class="panel-title">NETWORK INFO</div>
 
-            <div class="panel-label">CONNECTION</div>
-            <div class="panel-value gold" id="connection">CHECKING</div>
+            <div>
+                <div class="info-label">CONNECTION</div>
+                <div class="info-value gold" id="connection">CHECKING</div>
+            </div>
 
-            <div class="panel-label">HOST MODE</div>
-            <div class="panel-value">LOCAL / WEB</div>
+            <div>
+                <div class="info-label">HOST MODE</div>
+                <div class="info-value">WEB / LOCAL</div>
+            </div>
 
-            <div class="panel-line gold"><span></span></div>
-            <div class="panel-label">LOADER STATUS</div>
-            <div class="panel-value">STANDBY</div>
+            <div class="meter gold"><span></span></div>
+
+            <div>
+                <div class="info-label">LOADER STATUS</div>
+                <div class="info-value gold">STANDBY</div>
+            </div>
         </section>
 
     </main>
 
     <footer class="footer">
         <div class="footer-title">گیم نت دربی</div>
-
         <div class="footer-info">
             تهران-باقرشهر-نبش خیابان شهید منصور لطیفی-گیم نت دربی
         </div>
-
         <div class="footer-info">
             تعمیرات کنسول و دسته بازی - نصب بازی و کپی خور PS4,PS5
         </div>
-
         <div class="footer-phones">
             09198203742 &nbsp; | &nbsp; 09123990951
         </div>
     </footer>
 
+</div>
 </div>
 
 <script>
@@ -639,46 +558,40 @@ body {
 
     if (firmware === 5.05) {
         target = "505/index.html";
-
     } else if (firmware === 6.72) {
         target = "672/index.html";
-
     } else if (firmware >= 7.00 && firmware <= 8.52) {
         target = "700/version-selector.html";
-
     } else if (firmware >= 9.00 && firmware <= 9.60) {
         target = "900/version-selector.html";
-
     } else if (
         (firmware >= 11.00 && firmware <= 12.02) ||
         (firmware >= 12.50 && firmware <= 13.00)
     ) {
         target = "1300/index.html";
-
     } else if (firmware >= 13.02 && firmware <= 13.52) {
         target = "1352/index.html";
-
     } else if (firmware >= 14.00 && firmware <= 14.02) {
         target = "1400/index.html";
-
     } else if (firmware >= 6.00 && firmware <= 11.02) {
         target = "css/version-selector.html";
     }
 
-    document.getElementById("firmware").innerHTML =
+    var firmwareBox = document.getElementById("firmware");
+    firmwareBox.innerHTML =
         firmware !== null && !isNaN(firmware)
         ? firmware.toFixed(2)
         : "UNKNOWN";
 
-    var connection = document.getElementById("connection");
+    var connectionBox = document.getElementById("connection");
 
     function updateConnection() {
         if (navigator.onLine) {
-            connection.innerHTML = "ONLINE";
-            connection.style.color = "#70e0a0";
+            connectionBox.innerHTML = "ONLINE";
+            connectionBox.style.color = "#72f0a3";
         } else {
-            connection.innerHTML = "OFFLINE";
-            connection.style.color = "#ffbd65";
+            connectionBox.innerHTML = "OFFLINE";
+            connectionBox.style.color = "#ffbd65";
         }
     }
 
@@ -686,12 +599,10 @@ body {
     window.addEventListener("online", updateConnection);
     window.addEventListener("offline", updateConnection);
 
-    var launch = document.getElementById("launch");
-    var message = document.getElementById("message");
-
-    launch.onclick = function () {
-        message.innerHTML = "INITIALIZING GOLDHEN...";
-        launch.disabled = true;
+    document.getElementById("launch").onclick = function () {
+        document.getElementById("message").innerHTML =
+            "INITIALIZING GOLDHEN...";
+        this.disabled = true;
         window.location.href = target;
     };
 
@@ -704,7 +615,6 @@ body {
             });
         }
     } catch (e) {}
-
 })();
 </script>
 
