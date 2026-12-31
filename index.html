@@ -4,29 +4,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DERBY GAME CENTER | GoldHEN</title>
+<title>DERBY GAME CENTER | GOLDHEN</title>
 
 <style>
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
 }
 
 html, body {
+    margin: 0;
     width: 100%;
-    height: 100%;
-    overflow: hidden;
+    min-height: 100%;
     background: #151515;
-    color: white;
-    font-family: Arial, Helvetica, sans-serif;
+    color: #fff;
+    font-family: Arial, sans-serif;
 }
 
 body {
-    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    overflow-x: hidden;
+    background-image:
+        linear-gradient(rgba(162,148,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(162,148,255,.035) 1px, transparent 1px);
+    background-size: 36px 36px;
 }
 
-/* BACKGROUND */
+/* FLOATING BACKGROUND TEXT */
 
 .background {
     position: fixed;
@@ -34,202 +41,213 @@ body {
     overflow: hidden;
     pointer-events: none;
     z-index: 0;
-    opacity: 1;
 }
 
 .float-line {
     position: absolute;
-    white-space: nowrap;
     width: max-content;
-    color: rgba(255, 215, 0, 0.105);
-    font-size: clamp(17px, 2.4vw, 27px);
+    white-space: nowrap;
+    color: rgba(255,215,0,.11);
+    font-size: 22px;
     font-weight: bold;
     letter-spacing: 2px;
-    text-shadow: 0 0 12px rgba(255, 215, 0, 0.10);
+    text-shadow: 0 0 12px rgba(255,215,0,.12);
 }
 
 .float-line span {
-    padding-right: 65px;
+    padding-right: 70px;
 }
 
 .line-one {
-    top: 14%;
-    animation: drift-left 34s linear infinite;
+    top: 12%;
+    animation: driftLeft 38s linear infinite;
 }
 
 .line-two {
-    top: 35%;
-    animation: drift-right 42s linear infinite;
-    color: rgba(255, 215, 0, 0.075);
+    top: 34%;
+    color: rgba(255,215,0,.075);
+    animation: driftRight 45s linear infinite;
 }
 
 .line-three {
     top: 57%;
-    animation: drift-left 38s linear infinite;
+    animation: driftLeft 42s linear infinite;
 }
 
 .line-four {
-    top: 76%;
-    animation: drift-right 45s linear infinite;
-    color: rgba(255, 215, 0, 0.08);
+    top: 78%;
+    color: rgba(255,215,0,.08);
+    animation: driftRight 48s linear infinite;
 }
 
-@keyframes drift-left {
+@keyframes driftLeft {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
 }
 
-@keyframes drift-right {
+@keyframes driftRight {
     from { transform: translateX(-50%); }
     to { transform: translateX(0); }
 }
 
-/* MAIN PAGE */
-
-.page {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    padding: 22px 28px 145px;
-}
-
 /* BRANDING */
 
-.header {
-    position: absolute;
-    top: 22px;
-    left: 28px;
+.brand-header {
+    position: fixed;
+    top: 20px;
+    left: 25px;
     z-index: 3;
-    line-height: 1;
+    line-height: 1.2;
+    text-align: left;
 }
 
-.brand {
-    font-size: 25px;
+.brand-name {
+    font-size: 23px;
     font-weight: 900;
     letter-spacing: 3px;
-}
-
-.brand .derby {
     color: #fff;
 }
 
-.brand .game {
+.brand-name span {
     color: #a294ff;
 }
 
-.goldhen {
-    margin-top: 9px;
-    font-size: 21px;
-    font-weight: 900;
+.brand-goldhen {
+    margin-top: 5px;
+    font-size: 18px;
+    font-weight: bold;
     letter-spacing: 5px;
 }
 
-.goldhen .gold {
+.brand-goldhen .gold {
     color: #ffd700;
     text-shadow:
         0 0 5px #ffd700,
-        0 0 12px rgba(255, 215, 0, .7);
+        0 0 15px rgba(255,215,0,.8);
 }
 
-.goldhen .hen {
+.brand-goldhen .hen {
     color: #a294ff;
+    text-shadow: 0 0 12px rgba(162,148,255,.5);
 }
 
-/* CENTER PANEL */
+/* MAIN CONTAINER */
 
-.main {
+.container {
+    position: relative;
+    z-index: 2;
     width: 100%;
     max-width: 650px;
-    margin: auto;
+    padding: 34px;
+    margin-top: 30px;
+    margin-bottom: 130px;
+    background: rgba(28,28,28,.94);
+    border: 1px solid #393939;
+    border-radius: 20px;
     text-align: center;
+    box-shadow: 0 0 35px rgba(0,0,0,.4);
 }
+
+.logo {
+    color: #fff;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.logo span {
+    color: #a294ff;
+}
+
+h1 {
+    margin: 0;
+    font-size: 58px;
+    letter-spacing: 4px;
+}
+
+.gold {
+    color: #ffd700;
+    text-shadow:
+        0 0 5px #ffd700,
+        0 0 15px rgba(255,215,0,.8),
+        0 0 30px rgba(255,180,0,.6);
+}
+
+.hen {
+    color: #a294ff;
+    text-shadow: 0 0 15px rgba(162,148,255,.6);
+}
+
+.subtitle {
+    margin: 12px 0 25px;
+    color: #999;
+    font-size: 15px;
+    letter-spacing: 4px;
+}
+
+/* INFORMATION PANELS */
 
 .panel {
-    background: rgba(29, 29, 29, .94);
-    border: 1px solid rgba(162, 148, 255, .22);
-    border-radius: 18px;
-    padding: 25px;
-    box-shadow: 0 0 35px rgba(0, 0, 0, .45);
+    padding: 19px;
+    margin-bottom: 14px;
+    background: #242424;
+    border: 1px solid #393939;
+    border-radius: 12px;
 }
 
-.panel-title {
-    color: #a294ff;
-    font-size: 15px;
-    font-weight: bold;
-    letter-spacing: 4px;
-    margin-bottom: 22px;
-}
-
-.info-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-.info-box {
-    background: #252525;
-    border: 1px solid #373737;
-    border-radius: 10px;
-    padding: 14px 8px;
-    min-width: 0;
-}
-
-.info-label {
-    color: #999;
-    font-size: 11px;
+.label {
+    color: #888;
+    font-size: 13px;
     letter-spacing: 2px;
-    margin-bottom: 8px;
+    margin-bottom: 9px;
 }
 
-.info-value {
-    color: white;
+.value {
+    color: #a294ff;
     font-size: 19px;
     font-weight: bold;
-    overflow-wrap: anywhere;
 }
 
-.status {
-    margin: 18px 0;
-    color: #b9b9b9;
-    font-size: 13px;
-    min-height: 18px;
-    overflow-wrap: anywhere;
-}
+/* GOLDHEN BUTTON */
 
-.goldhen-button {
+button {
     width: 100%;
-    max-width: 360px;
-    min-height: 66px;
+    height: 75px;
+    margin-top: 15px;
     border: 2px solid #ffd700;
-    border-radius: 13px;
-    background: linear-gradient(135deg, #302800, #171717);
+    border-radius: 12px;
+    background: linear-gradient(135deg,#302800,#171717);
     color: #ffd700;
     font-size: 23px;
-    font-weight: 900;
+    font-weight: bold;
     letter-spacing: 4px;
-    text-shadow: 0 0 12px rgba(255, 215, 0, .65);
-    box-shadow: 0 0 20px rgba(255, 215, 0, .13);
-    outline: none;
+    cursor: pointer;
+    text-shadow: 0 0 12px rgba(255,215,0,.7);
+    box-shadow: 0 0 18px rgba(255,215,0,.12);
 }
 
-.goldhen-button:disabled {
-    opacity: .45;
+button:focus {
+    outline: 4px solid white;
+    outline-offset: 5px;
 }
 
-.goldhen-button:focus {
-    border-color: white;
-    box-shadow: 0 0 22px rgba(255, 215, 0, .65);
-    transform: scale(1.025);
+button:active {
+    background: #8272e8;
 }
 
-.hint {
-    color: #777;
-    font-size: 11px;
-    margin-top: 14px;
-    letter-spacing: 1px;
+button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+/* MESSAGE */
+
+.message {
+    min-height: 22px;
+    margin-top: 17px;
+    color: #a294ff;
+    font-size: 15px;
 }
 
 /* FIXED FOOTER */
@@ -240,58 +258,60 @@ body {
     bottom: 0;
     left: 0;
     width: 100%;
-    min-height: 124px;
-    padding: 13px 15px 12px;
+    min-height: 132px;
+    padding: 12px 15px;
     text-align: center;
-    background:
-        linear-gradient(
-            110deg,
-            #171300,
-            #302600,
-            #171300,
-            #282000
-        );
+    background: linear-gradient(
+        110deg,
+        #171300,
+        #302600,
+        #171300,
+        #282000
+    );
     background-size: 300% 100%;
     animation: goldFlow 15s ease-in-out infinite;
-    border-top: 1px solid rgba(255, 215, 0, .65);
-    box-shadow: 0 -5px 25px rgba(255, 215, 0, .12);
+    border-top: 1px solid rgba(255,215,0,.7);
+    box-shadow: 0 -5px 25px rgba(255,215,0,.13);
 }
 
-.footer-title {
+.footer strong {
+    display: inline-block;
     color: #ffe780;
-    font-size: 15px;
-    font-weight: 900;
     letter-spacing: 3px;
-    margin-bottom: 7px;
-    text-shadow: 0 0 9px rgba(255, 215, 0, .5);
-}
-
-.address,
-.phone-row,
-.services {
-    color: #ffd700;
-    opacity: 1;
-    font-weight: bold;
-    text-shadow: 0 0 7px rgba(255, 215, 0, .55);
+    font-size: 15px;
+    text-shadow: 0 0 9px rgba(255,215,0,.6);
+    margin-bottom: 5px;
 }
 
 .address {
+    direction: rtl;
+    color: #ffd700;
+    opacity: 1;
     font-size: 13px;
-    margin-bottom: 5px;
+    font-weight: bold;
+    text-shadow: 0 0 7px rgba(255,215,0,.65);
+    margin-bottom: 3px;
 }
 
 .phone-row {
     display: flex;
     justify-content: center;
     gap: 25px;
+    color: #ffd700;
+    opacity: 1;
     font-size: 14px;
-    margin-bottom: 6px;
+    font-weight: bold;
+    text-shadow: 0 0 7px rgba(255,215,0,.65);
+    margin-bottom: 3px;
 }
 
 .services {
     color: #ffe69a;
+    opacity: 1;
     font-size: 12px;
+    font-weight: bold;
     line-height: 1.5;
+    text-shadow: 0 0 7px rgba(255,215,0,.55);
 }
 
 @keyframes goldFlow {
@@ -303,44 +323,60 @@ body {
 /* SMALL SCREENS */
 
 @media (max-height: 650px) {
-    .page {
-        padding-top: 12px;
-        padding-bottom: 130px;
+    body {
+        align-items: flex-start;
     }
 
-    .header {
-        top: 12px;
+    .brand-header {
+        top: 10px;
         left: 15px;
     }
 
-    .brand {
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .brand-goldhen {
+        font-size: 15px;
+    }
+
+    .container {
+        padding: 17px;
+        margin-top: 35px;
+        margin-bottom: 115px;
+    }
+
+    .logo {
+        margin-bottom: 10px;
         font-size: 19px;
     }
 
-    .goldhen {
-        font-size: 16px;
-        margin-top: 5px;
+    h1 {
+        font-size: 42px;
+    }
+
+    .subtitle {
+        margin: 6px 0 12px;
+        font-size: 12px;
     }
 
     .panel {
-        padding: 15px;
+        padding: 10px;
+        margin-bottom: 7px;
     }
 
-    .panel-title {
-        margin-bottom: 12px;
+    button {
+        height: 55px;
+        margin-top: 8px;
     }
 
-    .info-box {
-        padding: 9px 6px;
-    }
-
-    .status {
-        margin: 10px 0;
+    .message {
+        margin-top: 8px;
     }
 
     .footer {
         min-height: 112px;
-        padding: 9px 10px;
+        padding: 8px 10px;
     }
 
     .address {
@@ -356,7 +392,7 @@ body {
 
 <body>
 
-<!-- TRANSPARENT MOVING BACKGROUND TEXT -->
+<!-- FLOATING BACKGROUND INFORMATION -->
 
 <div class="background">
 
@@ -366,8 +402,8 @@ body {
     </div>
 
     <div class="float-line line-two">
-        <span>09123990951 • 09198203742 • تعمیرات کنسول، دسته • نصب بازی و کپی خور PS5 و PS4 • گیم نت دربی •</span>
-        <span>09123990951 • 09198203742 • تعمیرات کنسول، دسته • نصب بازی و کپی خور PS5 و PS4 • گیم نت دربی •</span>
+        <span>09123990951 • 09198203742 • تعمیرات کنسول،دسته • نصب بازی و کپی خور PS5 و PS4 • گیم نت دربی •</span>
+        <span>09123990951 • 09198203742 • تعمیرات کنسول،دسته • نصب بازی و کپی خور PS5 و PS4 • گیم نت دربی •</span>
     </div>
 
     <div class="float-line line-three">
@@ -382,74 +418,60 @@ body {
 
 </div>
 
-<div class="page">
+<!-- TOP LEFT BRANDING -->
 
-    <header class="header">
-        <div class="brand">
-            <span class="derby">DERBY</span>
-            <span class="game">GAME CENTER</span>
-        </div>
+<header class="brand-header">
+    <div class="brand-name">
+        DERBY<span> GAME CENTER</span>
+    </div>
 
-        <div class="goldhen">
-            <span class="gold">GOLD</span><span class="hen">HEN</span>
-        </div>
-    </header>
+    <div class="brand-goldhen">
+        <span class="gold">GOLD</span><span class="hen">HEN</span>
+    </div>
+</header>
 
-    <main class="main">
-        <section class="panel">
+<!-- MAIN INTERFACE -->
 
-            <div class="panel-title">PLAYSTATION 4 SYSTEM</div>
+<div class="container">
 
-            <div class="info-grid">
+    <div class="logo">DERBY<span> GAME CENTER</span></div>
 
-                <div class="info-box">
-                    <div class="info-label">CONSOLE</div>
-                    <div class="info-value">PS4</div>
-                </div>
+    <h1>
+        <span class="gold">GOLD</span><span class="hen">HEN</span>
+    </h1>
 
-                <div class="info-box">
-                    <div class="info-label">FIRMWARE</div>
-                    <div class="info-value" id="firmware">DETECTING...</div>
-                </div>
+    <div class="subtitle">PLAYSTATION 4 LOADER</div>
 
-                <div class="info-box">
-                    <div class="info-label">GOLDHEN BUILD</div>
-                    <div class="info-value" id="build">AUTO</div>
-                </div>
+    <div class="panel">
+        <div class="label">FIRMWARE DETECTION</div>
+        <div class="value" id="firmware">CHECKING...</div>
+    </div>
 
-                <div class="info-box">
-                    <div class="info-label">LOADER STATUS</div>
-                    <div class="info-value" id="loaderStatus">READY</div>
-                </div>
+    <div class="panel">
+        <div class="label">SELECTED GOLDHEN BUILD</div>
+        <div class="value" id="build">CHECKING...</div>
+    </div>
 
-            </div>
+    <div class="panel">
+        <div class="label">LOADER STATUS</div>
+        <div class="value" id="status">PREPARING</div>
+    </div>
 
-            <div class="status" id="status">
-                Preparing GoldHEN loader...
-            </div>
+    <button id="launch" onclick="launchGoldHEN()" disabled>
+        GOLDHEN
+    </button>
 
-            <button
-                class="goldhen-button"
-                id="launchButton"
-                onclick="launchGoldHEN()"
-                disabled>
-                GOLDHEN
-            </button>
-
-            <div class="hint">
-                PRESS X TO START
-            </div>
-
-        </section>
-    </main>
+    <div class="message" id="message">
+        Preparing loader...
+    </div>
 
 </div>
 
-<!-- STATIC, FULLY VISIBLE FOOTER -->
+<!-- STATIC FOOTER -->
 
 <footer class="footer">
 
-    <div class="footer-title">DERBY GAME CENTER</div>
+    <strong>DERBY GAME CENTER</strong>
 
     <div class="address">
         تهران-باقرشهر-نبش خیابان شهید منصور لطیفی-گیم نت دربی
@@ -469,14 +491,12 @@ body {
 </footer>
 
 <script>
-
 var selectedHost = null;
 var cacheReady = false;
 
-/* FIRMWARE DETECTION */
+/* IMPROVED FIRMWARE DETECTION */
 
 function detectFirmware() {
-
     var sources = [
         navigator.userAgent || "",
         navigator.appVersion || ""
@@ -490,16 +510,190 @@ function detectFirmware() {
     ];
 
     for (var s = 0; s < sources.length; s++) {
-
         for (var i = 0; i < patterns.length; i++) {
-
             var match = sources[s].match(patterns[i]);
 
             if (match) {
-
                 var version = parseFloat(match[1]);
 
                 if (version >= 5.00 && version <= 14.99) {
+                    return version;
+                }
+            }
+        }
+    }
+
+    return null;
+}
+
+/* FIRMWARE ROUTING */
+
+function selectHost(v) {
+
+    if (v === 5.05)
+        return {path:"505/index.html",build:"Host bundled build"};
+
+    if (v === 6.72)
+        return {path:"672/index.html",build:"Host bundled build"};
+
+    if (v >= 7.00 && v <= 8.52)
+        return {path:"700/version-selector.html",build:"Version selector"};
+
+    if (v >= 9.00 && v <= 9.60)
+        return {path:"900/version-selector.html",build:"Version selector"};
+
+    if ((v >= 11.00 && v <= 12.02) ||
+        (v >= 12.50 && v <= 13.00))
+        return {path:"1300/index.html",build:"v2.4b18.14"};
+
+    if (v >= 13.02 && v <= 13.52)
+        return {path:"1352/index.html",build:"v2.4b18.14"};
+
+    if (v >= 14.00 && v <= 14.02)
+        return {path:"1400/index.html",build:"v2.4b18.14"};
+
+    if (v >= 6.00 && v <= 11.02)
+        return {path:"css/version-selector.html",build:"Version selector"};
+
+    return null;
+}
+
+/* PREPARE LOADER */
+
+function prepareLoader() {
+    var version = detectFirmware();
+
+    if (version !== null) {
+        document.getElementById("firmware").textContent =
+            version.toFixed(2);
+
+        selectedHost = selectHost(version);
+    } else {
+        document.getElementById("firmware").textContent =
+            "DETECTION FAILED";
+
+        document.getElementById("message").textContent =
+            "Using fallback build";
+    }
+
+    if (!selectedHost) {
+        selectedHost = {
+            path:"1300/index.html",
+            build:"v2.4b18.14 (FALLBACK)"
+        };
+    }
+
+    document.getElementById("build").textContent =
+        selectedHost.build;
+
+    document.getElementById("status").textContent =
+        "READY";
+}
+
+/* ORIGINAL OFFLINE CACHE HANDLING */
+
+function enableLaunch(text) {
+    cacheReady = true;
+
+    document.getElementById("status").textContent =
+        text;
+
+    document.getElementById("launch").disabled = false;
+
+    document.getElementById("message").textContent =
+        "Loader ready";
+}
+
+function setupCache() {
+    var appCache = window.applicationCache;
+
+    if (!appCache) {
+        document.getElementById("status").textContent =
+            "CACHE UNAVAILABLE";
+
+        document.getElementById("message").textContent =
+            "Offline cache unsupported";
+
+        return;
+    }
+
+    appCache.addEventListener("checking", function() {
+        document.getElementById("status").textContent =
+            "CHECKING CACHE";
+    }, false);
+
+    appCache.addEventListener("downloading", function() {
+        document.getElementById("status").textContent =
+            "DOWNLOADING";
+    }, false);
+
+    appCache.addEventListener("progress", function() {
+        document.getElementById("message").textContent =
+            "Saving offline menu...";
+    }, false);
+
+    appCache.addEventListener("cached", function() {
+        enableLaunch("CACHE READY");
+    }, false);
+
+    appCache.addEventListener("noupdate", function() {
+        enableLaunch("CACHE READY");
+    }, false);
+
+    appCache.addEventListener("updateready", function() {
+        try {
+            appCache.swapCache();
+        } catch(e) {}
+
+        enableLaunch("CACHE UPDATED");
+    }, false);
+
+    appCache.addEventListener("error", function() {
+        if (appCache.status === appCache.IDLE) {
+            enableLaunch("CACHE READY");
+        } else {
+            document.getElementById("status").textContent =
+                "CACHE ERROR";
+
+            document.getElementById("message").textContent =
+                "Reconnect to update offline menu";
+        }
+    }, false);
+
+    if (appCache.status === appCache.IDLE) {
+        enableLaunch("CACHE READY");
+    } else if (appCache.status === appCache.UPDATEREADY) {
+        try {
+            appCache.swapCache();
+        } catch(e) {}
+
+        enableLaunch("CACHE UPDATED");
+    }
+}
+
+/* LAUNCH */
+
+function launchGoldHEN() {
+    if (!cacheReady || !selectedHost) return;
+
+    document.getElementById("launch").disabled = true;
+
+    document.getElementById("status").textContent =
+        "OPENING HOST";
+
+    document.getElementById("message").textContent =
+        "Please wait...";
+
+    window.location.href = selectedHost.path;
+}
+
+prepareLoader();
+setupCache();
+</script>
+
+</body>
+</html>
+         if (version >= 5.00 && version <= 14.99) {
                     return version;
                 }
             }
